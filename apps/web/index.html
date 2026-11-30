@@ -17,9 +17,14 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#2f5bb7" />
+    <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14171e" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="筑表师" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta
       name="description"
       content="筑表师 DDLBuilder 是在线数据库设计与 DDL 生成工具，支持 MySQL、PostgreSQL、Oracle、达梦、TiDB、SQLite 等 16 种数据库。可视化设计表结构、导入 SQL 查看 ER 图、导出 Prisma 等 ORM 模型、对比差异并生成迁移 SQL。"
@@ -57,7 +62,7 @@
       name="twitter:image:alt"
       content="筑表师 - 数据库建表工具，支持AI生成、SQL导入、评审解释和差异回滚"
     />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link
       rel="preload"
       href="/src/assets/fonts/roboto-mono/roboto-mono-core.woff2"

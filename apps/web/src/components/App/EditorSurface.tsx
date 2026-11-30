@@ -91,7 +91,7 @@ export function EditorSurface({
       <div
         ref={panesRef}
         className={cn(
-          'flex min-h-0 flex-1 flex-col overflow-auto',
+          'flex min-h-0 flex-1 flex-col sm:overflow-auto',
           view === 'side'
             ? '@min-[980px]/editor:flex-row @min-[980px]/editor:overflow-hidden'
             : 'sm:overflow-hidden',
@@ -101,10 +101,10 @@ export function EditorSurface({
           id={builderId}
           hidden={view === 'output'}
           className={cn(
-            'min-h-0 min-w-0 overflow-auto px-4 pb-2',
+            'min-h-0 min-w-0 overflow-x-auto px-4 pb-2 sm:overflow-auto',
             view === 'design' && 'flex-1',
-            view === 'split' && 'min-h-[26rem] shrink-0 sm:min-h-0',
-            view === 'side' && 'min-h-[26rem] shrink-0 @min-[980px]/editor:min-h-0',
+            view === 'split' && 'sm:min-h-0',
+            view === 'side' && 'sm:min-h-[26rem] sm:shrink-0 @min-[980px]/editor:min-h-0',
           )}
           style={paired ? { flexBasis: `${splitPercent}%` } : undefined}
           data-testid="design-panel"
@@ -166,10 +166,10 @@ export function EditorSurface({
         <div
           hidden={view === 'design'}
           className={cn(
-            'min-h-0 min-w-0 flex-1 overflow-auto px-4 pb-2',
-            view === 'split' && 'min-h-[20rem] shrink-0 sm:min-h-0 sm:shrink',
+            'min-h-0 min-w-0 flex-1 overflow-x-auto px-4 pb-2 sm:overflow-auto',
+            view === 'split' && 'sm:min-h-0 sm:shrink',
             view === 'side' &&
-              'min-h-[20rem] shrink-0 @min-[980px]/editor:min-h-0 @min-[980px]/editor:shrink',
+              'sm:min-h-[20rem] sm:shrink-0 @min-[980px]/editor:min-h-0 @min-[980px]/editor:shrink',
           )}
           data-testid="generated-results"
         >

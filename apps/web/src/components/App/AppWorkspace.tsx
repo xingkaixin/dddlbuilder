@@ -8,6 +8,7 @@ import { EditorLayoutControl } from './EditorLayoutControl';
 import { EditorSurface } from './EditorSurface';
 import { Header } from './Header';
 import { MainWorkspaceSkeleton } from './MainWorkspaceSkeleton';
+import { MobileBottomNav } from './MobileBottomNav';
 import { SavedTablesDrawer } from './SavedTablesDrawer';
 import { TabBar } from './TabBar';
 import { WorkspaceEmptyState } from './WorkspaceEmptyState';
@@ -122,7 +123,7 @@ export function AppWorkspace({ model }: AppWorkspaceProps) {
                 {layoutControl}
               </div>
             )}
-            <div className="flex min-h-0 flex-1 flex-col overflow-auto">
+            <div className="flex min-h-0 flex-1 flex-col pb-[var(--mobile-nav-clearance)] sm:overflow-auto sm:pb-0">
               {view.shouldShowWorkspaceSkeleton ? (
                 <div className="p-3 sm:p-4">
                   <MainWorkspaceSkeleton />
@@ -138,7 +139,13 @@ export function AppWorkspace({ model }: AppWorkspaceProps) {
           </div>
         </div>
       ) : (
-        <main className="flex min-h-0 flex-1 flex-col overflow-auto">
+        <main
+          className={
+            route.view === 'er'
+              ? 'flex min-h-0 flex-1 flex-col overflow-hidden pb-[var(--mobile-nav-clearance)] sm:pb-0'
+              : 'flex min-h-0 flex-1 flex-col pb-[var(--mobile-nav-clearance)] sm:overflow-auto sm:pb-0'
+          }
+        >
           <AppErrorBoundary
             variant="section"
             key={route.view === 'tools' ? `tools:${route.toolId ?? ''}` : route.view}
@@ -151,6 +158,8 @@ export function AppWorkspace({ model }: AppWorkspaceProps) {
           </AppErrorBoundary>
         </main>
       )}
+
+      <MobileBottomNav isShareView={view.isShareView} />
     </>
   );
 }

@@ -98,12 +98,15 @@ export function WorkspaceYDocStatus() {
     <div
       role="status"
       data-testid="workspace-yjs-status"
-      className={`inline-flex h-8 max-w-[16rem] items-center gap-1.5 rounded-md border px-2 text-xs font-medium ${status.className}`}
+      title={status.label}
+      className={`inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 text-xs font-medium @min-[720px]/header:max-w-[16rem] ${status.className}`}
     >
       <IconSwap state={status.label}>
         <StatusIcon className={`h-3.5 w-3.5 shrink-0 ${status.iconClassName}`} aria-hidden />
       </IconSwap>
-      <span className="min-w-0 truncate">{status.label}</span>
+      <span className="sr-only min-w-0 truncate @min-[720px]/header:not-sr-only">
+        {status.label}
+      </span>
       {workspaceYDoc.connectionState === 'error' ? (
         <button
           type="button"

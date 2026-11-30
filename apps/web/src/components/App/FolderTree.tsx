@@ -176,7 +176,7 @@ const FolderNode = memo<FolderNodeProps>(
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  'h-6 w-6 text-muted-foreground opacity-70 transition-opacity hover:text-foreground group-hover:opacity-100',
+                  'touch-reveal h-6 w-6 text-muted-foreground opacity-70 transition-opacity hover:text-foreground group-hover:opacity-100',
                   drawerInteractiveButtonClass,
                 )}
               >

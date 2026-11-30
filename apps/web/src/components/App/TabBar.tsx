@@ -84,7 +84,7 @@ const TabItem = memo(
             onClose(tab.id);
           }}
           className={cn(
-            'flex h-5 w-5 shrink-0 items-center justify-center rounded-sm opacity-0 transition-opacity hover:bg-accent',
+            'touch-reveal flex h-5 w-5 shrink-0 items-center justify-center rounded-sm opacity-0 transition-opacity hover:bg-accent focus-visible:opacity-100',
             isActive ? 'opacity-100' : 'group-hover:opacity-100',
           )}
           aria-label={t('tabBar.close')}

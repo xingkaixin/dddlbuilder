@@ -210,10 +210,11 @@ export const WorkspaceSidebar = memo<WorkspaceSidebarProps>(
 
     return (
       <>
+        {/* Scrim stays inside the workspace container rather than fixed to the viewport so iOS Safari does not retain a grey bottom toolbar band. */}
         <button
           type="button"
           aria-label={t('savedTables.collapse')}
-          className="fixed inset-0 z-20 bg-black/30 sm:hidden"
+          className="absolute inset-0 z-20 bg-black/30 sm:hidden"
           onClick={onCollapse}
         />
         <aside
@@ -334,7 +335,7 @@ export const WorkspaceSidebar = memo<WorkspaceSidebarProps>(
                                 variant="ghost"
                                 size="icon"
                                 aria-label={t('savedTables.moreActions', { defaultValue: 'More' })}
-                                className="h-6 w-6 opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                                className="touch-reveal h-6 w-6 opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
                               >
                                 <MoreHorizontal className="h-3.5 w-3.5" />
                               </Button>

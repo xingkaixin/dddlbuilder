@@ -112,4 +112,7 @@ const renderApp = () => {
   );
 };
 
+// Safari on iOS only applies :active to touches when the document listens for touchstart.
+document.addEventListener('touchstart', () => {}, { passive: true });
+
 renderApp();

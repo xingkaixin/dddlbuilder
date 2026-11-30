@@ -63,7 +63,7 @@ function PinButton({ tool }: { tool: ToolEntry }) {
         )
       }
       className={cn(
-        'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        'touch-target inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         isPinned ? 'text-[var(--blue-strong)]' : 'text-muted-foreground',
       )}
     >

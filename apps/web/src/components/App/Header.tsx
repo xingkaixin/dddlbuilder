@@ -67,9 +67,9 @@ export const Header = memo<HeaderProps>(({ onPlayFireworks }) => {
   const authCredits = useAuthCredits();
 
   const actionBtnClass =
-    'group inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-primary transition-all duration-200 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50';
+    'group inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-primary transition-all duration-200 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50';
   const ghostIconBtnClass =
-    'inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+    'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
   const accountLabel = authSession.name ?? authSession.email ?? t('header.auth.account');
 
   const userInitials = (
@@ -94,12 +94,14 @@ export const Header = memo<HeaderProps>(({ onPlayFireworks }) => {
               animation: header-lantern-sway 4.8s ease-in-out infinite;
             }
 
-            .header-lantern-btn:hover {
-              filter: drop-shadow(0 0 10px hsl(var(--primary)));
+            @media (hover: hover) {
+              .header-lantern-btn:hover {
+                filter: drop-shadow(0 0 10px hsl(var(--primary)));
+              }
             }
           `}</style>
       ) : null}
-      <header className="@container/header relative isolate flex h-16 shrink-0 items-center gap-2 bg-background px-3 @min-[720px]/header:gap-4 @min-[720px]/header:px-5">
+      <header className="@container/header relative isolate flex min-h-16 shrink-0 items-center gap-2 bg-background px-3 pt-[env(safe-area-inset-top)] @min-[720px]/header:gap-4 @min-[720px]/header:px-5">
         <div className="flex shrink-0 items-center gap-2">
           <img
             src="/logo.png"
@@ -118,7 +120,10 @@ export const Header = memo<HeaderProps>(({ onPlayFireworks }) => {
           aria-hidden
           className="hidden h-7 w-px shrink-0 bg-border @min-[720px]/header:block"
         />
-        <nav className="flex min-w-0 items-center gap-1" aria-label={t('header.navLabel')}>
+        <nav
+          className="hidden min-w-0 items-center gap-1 sm:flex"
+          aria-label={t('header.navLabel')}
+        >
           {NAV_ITEMS.map(({ view: itemView, href, label, icon: Icon }) => (
             <a
               key={itemView}
@@ -192,7 +197,11 @@ export const Header = memo<HeaderProps>(({ onPlayFireworks }) => {
           </DropdownMenu>
           <a
             href="/settings"
-            className={cn(ghostIconBtnClass, view === 'settings' && 'text-foreground')}
+            className={cn(
+              ghostIconBtnClass,
+              'hidden sm:inline-flex',
+              view === 'settings' && 'text-foreground',
+            )}
             aria-label={t('header.auth.settings')}
             aria-current={view === 'settings' ? 'page' : undefined}
             title={t('header.auth.settings')}
@@ -203,7 +212,7 @@ export const Header = memo<HeaderProps>(({ onPlayFireworks }) => {
           {authSession.status === 'signed_in' ? (
             <a
               href="/settings"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-[0_0_0_3px_hsl(var(--primary)/0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-[0_0_0_3px_hsl(var(--primary)/0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               title={accountLabel}
               onClick={(event) => followAppLink(event, '/settings')}
             >
