@@ -77,10 +77,8 @@
   transform-origin: center;
 }
 
-:is(button, a, [role='button'], [role='menuitem'], [role='option'], [role='tab']):is(
-  :hover,
-  :focus-visible
-) {
+/* Split :hover into (hover: hover) so touch taps do not leave icons stuck in their hover pose. */
+:is(button, a, [role='button'], [role='menuitem'], [role='option'], [role='tab']):focus-visible {
   .lm-ic-g-lid {
     transform: translateY(-0.6px) rotate(-18deg);
   }
@@ -139,6 +137,70 @@
 
   .lm-ic-g-twinkle {
     transform: rotate(90deg) scale(1.4);
+  }
+}
+
+@media (hover: hover) {
+  :is(button, a, [role='button'], [role='menuitem'], [role='option'], [role='tab']):hover {
+    .lm-ic-g-lid {
+      transform: translateY(-0.6px) rotate(-18deg);
+    }
+
+    .lm-ic-g-nib {
+      transform: rotate(-8deg);
+    }
+
+    .lm-ic-g-front {
+      transform: translate(0.8px, 0.8px);
+    }
+
+    .lm-ic-g-drop {
+      transform: translateY(2.2px);
+    }
+
+    .lm-ic-g-rise {
+      transform: translateY(-2.2px);
+    }
+
+    .lm-ic-g-fly {
+      transform: translate(1.4px, -1.4px);
+    }
+
+    .lm-ic-g-spin {
+      transform: rotate(180deg);
+    }
+
+    .lm-ic-g-undo {
+      transform: rotate(-50deg);
+    }
+
+    .lm-ic-g-enter {
+      transform: translateX(1.4px);
+    }
+
+    .lm-ic-g-flap {
+      transform: scaleY(-0.5);
+    }
+
+    .lm-ic-g-tilt {
+      transform: rotate(14deg);
+    }
+
+    .lm-ic-g-gear {
+      transform: rotate(45deg);
+    }
+
+    .lm-ic-g-rays {
+      transform: rotate(45deg);
+    }
+
+    .lm-ic-g-star {
+      transform: rotate(14deg) scale(1.08);
+    }
+
+    .lm-ic-g-twinkle {
+      transform: rotate(90deg) scale(1.4);
+    }
   }
 }
 

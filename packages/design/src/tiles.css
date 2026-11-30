@@ -27,8 +27,14 @@
   transition: background-color 0.12s;
 }
 
-.tile:hover {
-  background: color-mix(in srgb, var(--surface-muted) 55%, var(--surface));
+.tile:active {
+  background: color-mix(in srgb, var(--surface-muted) 70%, var(--surface));
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    background: color-mix(in srgb, var(--surface-muted) 55%, var(--surface));
+  }
 }
 
 .tile:focus-visible {
@@ -111,10 +117,12 @@
   stroke-linejoin: round;
 }
 
-.tile:hover .tile__chip {
-  width: 36px;
-  height: 36px;
-  color: var(--ink);
+@media (hover: hover) {
+  .tile:hover .tile__chip {
+    width: 36px;
+    height: 36px;
+    color: var(--ink);
+  }
 }
 
 .tile[data-armed]:not([data-played]) .tile__art {
