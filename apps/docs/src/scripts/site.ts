@@ -7,6 +7,21 @@ const MAX_RESULTS = 12;
 const { body, documentElement } = document;
 const lang = body.dataset.lang ?? 'zh';
 
+// Safari on iOS only applies :active to touches when the document listens for touchstart.
+document.addEventListener('touchstart', () => {}, { passive: true });
+
+const colorSchemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+colorSchemeMedia.addEventListener('change', (event) => {
+  try {
+    if (localStorage.getItem(THEME_KEY)) return;
+  } catch {
+    // Follow system color scheme when storage is unavailable.
+  }
+
+  documentElement.classList.toggle('dark', event.matches);
+});
+
 document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
   const dark = documentElement.classList.toggle('dark');
 
@@ -153,8 +168,13 @@ document.addEventListener('keydown', (event) => {
 
 const banner = document.querySelector('.doc__banner');
 const float = document.querySelector<HTMLElement>('.float');
+const bannerStrip = document.querySelector<HTMLElement>('[data-banner-strip]');
 
 function syncFloat() {
+  if (bannerStrip) {
+    bannerStrip.dataset.hidden = window.scrollY > 4 ? 'true' : 'false';
+  }
+
   if (!banner || !float) return;
 
   const past = banner.getBoundingClientRect().bottom <= 0;
@@ -168,6 +188,10 @@ function syncFloat() {
 }
 
 float?.addEventListener('animationend', (event) => {
+  if (event.animationName === 'float-in' && float.dataset.state === 'in') {
+    float.dataset.state = 'hold';
+  }
+
   if (event.animationName === 'float-out') delete float.dataset.state;
 });
 

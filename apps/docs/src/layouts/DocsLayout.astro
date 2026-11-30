@@ -32,6 +32,7 @@ const languages = LOCALE_KEYS.map((key) => {
     <DocsHead title={title} description={description}><slot name="head" /></DocsHead>
   </head>
   <body data-lang={locale} data-copy={copy.copyCode} data-copied={copy.copied}>
+    <div class="banner-strip" aria-hidden="true" data-banner-strip></div>
     <div class="float">
       <div class="float__in">
         <Brand locale={locale} />

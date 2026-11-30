@@ -21,7 +21,7 @@ const route = routeOf(entry.id);
 const [minDepth, maxDepth] = entry.data.outline ?? [2, 3];
 const outline = headings.filter((item) => item.depth >= minDepth && item.depth <= maxDepth);
 const alternates = alternatesFor(route, routes);
-const { previous, next } = adjacentPages(route, locale);
+const { previous, next, loopPrevious, loopNext } = adjacentPages(route, locale);
 const updated = lastUpdated(entry.filePath ?? entry.id);
 const section = sectionOf(route, locale);
 const preset = presetForDoc(route, entry.data.preset);
@@ -152,46 +152,96 @@ const faqJsonLd = entry.data.faq?.length
       )
     }
   </div>
-  <div class="bottombar">
-    <button type="button" data-open="pages">
+  <nav class="reader-bar" data-reader-bar data-folded="false" aria-label={copy.pagerLabel}>
+    <button
+      class="reader-bar__toc"
+      type="button"
+      data-open-nav
+      aria-label={outline.length > 0 ? `${copy.pages} / ${copy.outlineLabel}` : copy.pages}
+    >
       <i class="i i-list" aria-hidden="true"></i>
-      <span class="lbl">{copy.pages}</span>
     </button>
-    {
-      outline.length > 0 && (
-        <button type="button" data-open="outline" aria-label={copy.outlineLabel}>
-          <i class="i i-doc" aria-hidden="true"></i>
-          <span class="lbl" data-section />
-        </button>
-      )
-    }
-  </div>
-  <dialog class="sheet" data-sheet="pages" aria-label={copy.pagesLabel}>
+    <div class="reader-bar__capsule">
+      <a
+        class="reader-bar__key reader-bar__key--prev"
+        href={docsHref(loopPrevious.link)}
+        aria-label={`${copy.previous}: ${loopPrevious.text}`}
+      >
+        <i class="i i-left" aria-hidden="true"></i>
+        <span class="reader-bar__title">{loopPrevious.text}</span>
+      </a>
+      <a
+        class="reader-bar__key reader-bar__key--next"
+        href={docsHref(loopNext.link)}
+        aria-label={`${copy.next}: ${loopNext.text}`}
+      >
+        <span class="reader-bar__title">{loopNext.text}</span>
+        <i class="i i-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </nav>
+  <dialog class="sheet" data-sheet="nav" aria-label={copy.pagesLabel}>
     <div class="sheet__head">
-      <span>{copy.pages}</span>
+      {
+        outline.length > 0 ? (
+          <div class="sheet__tabs" role="tablist">
+            <button
+              id="sheet-tab-outline"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="sheet-panel-outline"
+              tabindex="0"
+              data-sheet-tab="outline"
+            >
+              {copy.outlineLabel}
+            </button>
+            <button
+              id="sheet-tab-pages"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="sheet-panel-pages"
+              tabindex="-1"
+              data-sheet-tab="pages"
+            >
+              {copy.pages}
+            </button>
+          </div>
+        ) : (
+          <span>{copy.pages}</span>
+        )
+      }
       <button class="icon-btn" type="button" data-close aria-label={copy.close}>
         <i class="i i-x" aria-hidden="true"></i>
       </button>
     </div>
-    <PageList locale={locale} route={route} />
-  </dialog>
-  {
-    outline.length > 0 && (
-      <dialog class="sheet" data-sheet="outline" aria-label={copy.outlineLabel}>
-        <div class="sheet__head">
-          <span>{copy.outlineLabel}</span>
-          <button class="icon-btn" type="button" data-close aria-label={copy.close}>
-            <i class="i i-x" aria-hidden="true" />
-          </button>
+    {
+      outline.length > 0 && (
+        <div
+          id="sheet-panel-outline"
+          role="tabpanel"
+          aria-labelledby="sheet-tab-outline"
+          data-sheet-panel="outline"
+        >
+          {outline.map((item) => (
+            <a class={item.depth > minDepth ? 'lv3' : undefined} href={`#${item.slug}`} data-outline-link>
+              {item.text}
+            </a>
+          ))}
         </div>
-        {outline.map((item) => (
-          <a href={`#${item.slug}`} data-outline-link>
-            {item.text}
-          </a>
-        ))}
-      </dialog>
-    )
-  }
+      )
+    }
+    <div
+      id="sheet-panel-pages"
+      role={outline.length > 0 ? 'tabpanel' : undefined}
+      aria-labelledby={outline.length > 0 ? 'sheet-tab-pages' : undefined}
+      data-sheet-panel="pages"
+      hidden={outline.length > 0}
+    >
+      <PageList locale={locale} route={route} />
+    </div>
+  </dialog>
   <script>
     import '../scripts/doc-nav';
   </script>

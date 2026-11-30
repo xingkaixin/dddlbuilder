@@ -8,9 +8,18 @@ const { title, description } = Astro.props;
 ---
 
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>{title}</title>
 <meta name="description" content={description} />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="筑表师" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#14171e" media="(prefers-color-scheme: dark)" />
 <script is:inline src="/docs/theme-init.js"></script>
 <script is:inline defer src="/analytics.js"></script>
 <script
@@ -23,7 +32,6 @@ const { title, description } = Astro.props;
   data-exclude-hash="true"
   data-performance="true"></script>
 <script is:inline defer src="/docs/analytics.js"></script>
-<meta name="theme-color" content="#2f5bb7" />
 <link rel="preconnect" href="https://cdn-font.hyperos.mi.com" crossorigin="" />
 <link
   rel="stylesheet"

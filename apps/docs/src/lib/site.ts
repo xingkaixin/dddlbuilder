@@ -440,10 +440,14 @@ export function adjacentPages(route: string, locale: LocaleKey) {
   const links = LOCALES[locale].sidebar.flatMap((group) => group.items);
   const index = links.findIndex((link) => link.link === route);
   const home = { text: LOCALES[locale].home, link: `/${locale}/` };
+  const last = links.at(-1) ?? home;
+  const first = links[0] ?? home;
 
   return {
     previous: index > 0 ? (links[index - 1] ?? home) : home,
     next: index < 0 ? undefined : links[index + 1],
+    loopPrevious: index > 0 ? (links[index - 1] ?? last) : last,
+    loopNext: index >= 0 && index + 1 < links.length ? (links[index + 1] ?? first) : first,
   };
 }
 
