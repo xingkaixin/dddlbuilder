@@ -18,6 +18,10 @@ const icons = [
   { dir: publicDir, name: 'apple-touch-icon.png', size: 180 },
 ];
 
+const MASKABLE_SIZE = 512;
+const MASKABLE_INNER_SIZE = 384;
+const MASKABLE_BG = { r: 245, g: 246, b: 248, alpha: 1 };
+
 function roundedMask(size: number) {
   const radius = Math.round(size * 0.2);
 
@@ -43,6 +47,28 @@ async function generateLogos() {
 
       console.log(`✅ 生成 ${path.relative(process.cwd(), path.join(dir, name))}`);
     }
+
+    const innerBadge = await sharp(sourcePath)
+      .resize(MASKABLE_INNER_SIZE, MASKABLE_INNER_SIZE)
+      .composite([{ input: roundedMask(MASKABLE_INNER_SIZE), blend: 'dest-in' }])
+      .png()
+      .toBuffer();
+
+    const maskablePath = path.join(publicDir, 'favicon-512-maskable.png');
+    await sharp({
+      create: {
+        width: MASKABLE_SIZE,
+        height: MASKABLE_SIZE,
+        channels: 4,
+        background: MASKABLE_BG,
+      },
+    })
+      .composite([{ input: innerBadge, gravity: 'centre' }])
+      .flatten({ background: MASKABLE_BG })
+      .png({ compressionLevel: 9, adaptiveFiltering: true })
+      .toFile(maskablePath);
+
+    console.log(`✅ 生成 ${path.relative(process.cwd(), maskablePath)}`);
   } catch (error) {
     console.error('❌ 生成 logo 时出错:', error);
     process.exit(1);

@@ -1,24 +1,77 @@
 {
-  "name": "筑表师 - 数据库建表工具",
+  "id": "/",
+  "name": "筑表师 - 在线数据库设计与 DDL 工具",
   "short_name": "筑表师",
-  "description": "专业的数据库DDL建表语句生成工具，支持MySQL、PostgreSQL、SQL Server、Oracle",
+  "description": "在线数据库表结构设计与 DDL/DCL/ORM 生成工具，支持 MySQL、PostgreSQL、Oracle、达梦、TiDB、SQLite 等 16 种数据库",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#f5f6f8",
-  "theme_color": "#2f5bb7",
+  "theme_color": "#f5f6f8",
   "orientation": "portrait-primary",
+  "launch_handler": {
+    "client_mode": ["navigate-existing", "auto"]
+  },
   "icons": [
     {
       "src": "/favicon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/favicon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "表结构设计",
+      "short_name": "表结构",
+      "url": "/",
+      "icons": [{ "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "ER 关系图",
+      "short_name": "ER 图",
+      "url": "/er",
+      "icons": [{ "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "数据库工具",
+      "short_name": "工具",
+      "url": "/tools",
+      "icons": [{ "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "使用文档",
+      "short_name": "文档",
+      "url": "/docs/zh/",
+      "icons": [{ "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/pwa-screenshot-narrow.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "筑表师移动端表结构设计与底部胶囊导航"
+    },
+    {
+      "src": "/pwa-screenshot-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "筑表师桌面端工作区与实时 DDL 生成"
     }
   ],
   "categories": ["developer", "productivity"],
