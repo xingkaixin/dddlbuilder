@@ -33,7 +33,7 @@ export function OutputCode({
   return (
     <div
       data-testid="ddl-output"
-      className="relative flex-1 overflow-auto rounded-lg bg-muted py-2.5 pr-3"
+      className="relative flex-1 rounded-lg bg-muted py-2.5 pr-3 sm:overflow-auto"
     >
       <Suspense fallback={<pre style={CODE_FALLBACK_STYLE}>{code}</pre>}>
         <SqlCodeBlock code={code} activeLine={activeLine} language={language} />

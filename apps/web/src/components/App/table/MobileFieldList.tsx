@@ -326,7 +326,7 @@ export const MobileFieldList = memo<MobileFieldListProps>(function MobileFieldLi
       ref={listRef}
       aria-label={t('dataTable.mobile.listLabel')}
       data-testid="mobile-field-list"
-      className="py-2 pb-[var(--mobile-nav-clearance)]"
+      className="py-2"
     >
       <div className="overflow-hidden rounded-xl border bg-card">
         <div className="flex items-center justify-between gap-2 border-b bg-muted/40 px-3 py-2">

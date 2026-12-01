@@ -3,8 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { ChevronRight } from '@/components/icons';
 import { isCnyFireworksEnabled } from '@/config/featureFlags';
 import { useAppRoute } from '@/hooks/useAppRoute';
+import { useAppUiStore } from '@/stores/appUiStore';
 import { usePreferencesStore, type EditorLayout } from '@/stores/preferencesStore';
-import { EditorLayoutControl } from './EditorLayoutControl';
+import {
+  applyWorkspaceLayoutChange,
+  EditorLayoutControl,
+  resolveWorkspaceLayout,
+  useNarrowViewport,
+} from './EditorLayoutControl';
 import { EditorSurface } from './EditorSurface';
 import { Header } from './Header';
 import { MainWorkspaceSkeleton } from './MainWorkspaceSkeleton';
@@ -51,20 +57,43 @@ export function AppWorkspace({ model }: AppWorkspaceProps) {
   const route = useAppRoute();
 
   const { isShareView } = view;
+  const isNarrow = useNarrowViewport();
   const savedLayout = usePreferencesStore((state) => state.layout);
   const setPreference = usePreferencesStore((state) => state.setPreference);
+  const mobilePaneOverride = useAppUiStore((state) => state.mobilePaneOverride);
+  const setMobilePaneOverride = useAppUiStore((state) => state.setMobilePaneOverride);
   const [shareLayout, setShareLayout] = useReducer(shareLayoutReducer, 'output');
-  const layout = isShareView ? shareLayout : savedLayout;
+
+  const effectiveLayout: EditorLayout = isShareView
+    ? isNarrow
+      ? shareLayout === 'design'
+        ? 'design'
+        : 'output'
+      : shareLayout
+    : resolveWorkspaceLayout(savedLayout, isNarrow, mobilePaneOverride);
   const showLayoutControl = !view.shouldShowWorkspaceSkeleton && (view.hasTabs || view.isShareView);
 
   const setLayout = useMemo(
-    () => (isShareView ? setShareLayout : (next: EditorLayout) => setPreference('layout', next)),
-    [isShareView, setPreference],
+    () =>
+      isShareView
+        ? setShareLayout
+        : (next: EditorLayout) =>
+            applyWorkspaceLayoutChange({
+              next,
+              savedLayout,
+              isNarrow,
+              setMobilePaneOverride,
+              setSavedLayout: (value) => setPreference('layout', value),
+            }),
+    [isNarrow, isShareView, savedLayout, setMobilePaneOverride, setPreference],
   );
 
   const layoutControl = useMemo(
-    () => (showLayoutControl ? <EditorLayoutControl value={layout} onChange={setLayout} /> : null),
-    [layout, setLayout, showLayoutControl],
+    () =>
+      showLayoutControl ? (
+        <EditorLayoutControl value={effectiveLayout} onChange={setLayout} />
+      ) : null,
+    [effectiveLayout, setLayout, showLayoutControl],
   );
   const expandSidebarLabel = t('savedTables.expand');
 
@@ -132,7 +161,7 @@ export function AppWorkspace({ model }: AppWorkspaceProps) {
                 <WorkspaceEmptyState {...emptyState} toolActions={toolActions} />
               ) : (
                 <div className="flex min-h-0 flex-1 flex-col">
-                  <EditorSurface model={editorSurface} layout={layout} />
+                  <EditorSurface model={editorSurface} layout={effectiveLayout} />
                 </div>
               )}
             </div>

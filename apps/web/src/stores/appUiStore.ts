@@ -1,5 +1,11 @@
 import { create } from 'zustand';
 import { isCnyFireworksEnabled } from '@/config/featureFlags';
+import type { EditorLayout } from '@/stores/preferencesStore';
+
+export type MobilePaneOverride = {
+  baseLayout: EditorLayout;
+  pane: 'design' | 'output';
+};
 
 const cnyFireworksShownKey = 'ddlbuilder:fireworks:cny:shown:2026:v1';
 
@@ -50,7 +56,9 @@ interface AppUiState {
   activeDialog: ActiveAppDialog;
   showFireworks: boolean;
   activeFieldId: string | null;
+  mobilePaneOverride: MobilePaneOverride | null;
   setActiveFieldId: (id: string | null) => void;
+  setMobilePaneOverride: (override: MobilePaneOverride | null) => void;
   setWorkspaceSidebarOpen: (open: boolean) => void;
   setSavedTablesDrawerOpen: (open: boolean) => void;
   setIsImportDialogOpen: (open: boolean) => void;
@@ -91,7 +99,9 @@ export const useAppUiStore = create<AppUiState>((set) => {
     activeDialog: noDialog,
     showFireworks: readCnyFireworksPending(),
     activeFieldId: null,
+    mobilePaneOverride: null,
     setActiveFieldId: (activeFieldId) => set({ activeFieldId }),
+    setMobilePaneOverride: (mobilePaneOverride) => set({ mobilePaneOverride }),
     setWorkspaceSidebarOpen: (workspaceSidebarOpen) => set({ workspaceSidebarOpen }),
     setSavedTablesDrawerOpen: (savedTablesDrawerOpen) => set({ savedTablesDrawerOpen }),
     setIsImportDialogOpen: setDialogOpen('import'),

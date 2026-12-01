@@ -101,7 +101,7 @@ export function EditorSurface({
           id={builderId}
           hidden={view === 'output'}
           className={cn(
-            'min-h-0 min-w-0 overflow-x-auto px-4 pb-2 sm:overflow-auto',
+            'min-h-0 min-w-0 overflow-x-clip px-4 pb-2 sm:overflow-auto',
             view === 'design' && 'flex-1',
             view === 'split' && 'sm:min-h-0',
             view === 'side' && 'sm:min-h-[26rem] sm:shrink-0 @min-[980px]/editor:min-h-0',
@@ -166,7 +166,7 @@ export function EditorSurface({
         <div
           hidden={view === 'design'}
           className={cn(
-            'min-h-0 min-w-0 flex-1 overflow-x-auto px-4 pb-2 sm:overflow-auto',
+            'min-h-0 min-w-0 flex-1 overflow-x-clip px-4 pb-2 sm:overflow-auto',
             view === 'split' && 'sm:min-h-0 sm:shrink',
             view === 'side' &&
               'sm:min-h-[20rem] sm:shrink-0 @min-[980px]/editor:min-h-0 @min-[980px]/editor:shrink',

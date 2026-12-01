@@ -26,7 +26,13 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import type { SavedTableSummary } from '@/hooks/useSavedTables';
 import { navigateApp } from '@/lib/appNavigation';
 import { cn } from '@/lib/utils';
+import { useAppUiStore } from '@/stores/appUiStore';
 import { usePreferencesStore, type EditorLayout } from '@/stores/preferencesStore';
+import {
+  applyWorkspaceLayoutChange,
+  resolveWorkspaceLayout,
+  useNarrowViewport,
+} from './EditorLayoutControl';
 
 const MAX_TABLES = 20;
 
@@ -97,6 +103,9 @@ function useCommands({
   const pinned = usePreferencesStore((state) => state.pinnedTools);
   const layout = usePreferencesStore((state) => state.layout);
   const setPreference = usePreferencesStore((state) => state.setPreference);
+  const isNarrow = useNarrowViewport();
+  const mobilePaneOverride = useAppUiStore((state) => state.mobilePaneOverride);
+  const setMobilePaneOverride = useAppUiStore((state) => state.setMobilePaneOverride);
   const dark = resolvedTheme === 'dark';
 
   return useMemo<Command[]>(() => {
@@ -203,11 +212,23 @@ function useCommands({
         group: 'settings',
         label: t('commandPalette.changeLayout'),
         icon: LayoutTwoColumn,
-        run: () =>
-          setPreference(
-            'layout',
-            LAYOUT_ORDER[(LAYOUT_ORDER.indexOf(layout) + 1) % LAYOUT_ORDER.length],
-          ),
+        run: () => {
+          const current = resolveWorkspaceLayout(layout, isNarrow, mobilePaneOverride);
+
+          const next: EditorLayout = isNarrow
+            ? current === 'output'
+              ? 'design'
+              : 'output'
+            : LAYOUT_ORDER[(LAYOUT_ORDER.indexOf(layout) + 1) % LAYOUT_ORDER.length];
+
+          applyWorkspaceLayoutChange({
+            next,
+            savedLayout: layout,
+            isNarrow,
+            setMobilePaneOverride,
+            setSavedLayout: (value) => setPreference('layout', value),
+          });
+        },
       },
       {
         id: 'settings',
@@ -220,8 +241,10 @@ function useCommands({
   }, [
     dark,
     drafts,
+    isNarrow,
     layout,
     locale,
+    mobilePaneOverride,
     onCreateDraft,
     onOpenDraft,
     onOpenImport,
@@ -230,6 +253,7 @@ function useCommands({
     onViewDiff,
     pinned,
     setLocale,
+    setMobilePaneOverride,
     setPreference,
     setTheme,
     t,

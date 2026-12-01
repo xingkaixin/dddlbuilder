@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Code2, LayoutTwoColumn, LayoutTwoRow, Table } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import type { MobilePaneOverride } from '@/stores/appUiStore';
 import type { EditorLayout } from '@/stores/preferencesStore';
 
 const LAYOUTS = [
@@ -28,6 +29,49 @@ function getNarrowViewportSnapshot() {
   return window.matchMedia?.(NARROW_VIEWPORT_QUERY).matches ?? false;
 }
 
+export function useNarrowViewport() {
+  return useSyncExternalStore(subscribeNarrowViewport, getNarrowViewportSnapshot);
+}
+
+export function resolveWorkspaceLayout(
+  savedLayout: EditorLayout,
+  isNarrow: boolean,
+  mobilePaneOverride: MobilePaneOverride | null,
+): EditorLayout {
+  if (!isNarrow) return savedLayout;
+
+  if (mobilePaneOverride?.baseLayout === savedLayout) return mobilePaneOverride.pane;
+
+  return savedLayout === 'output' ? 'output' : 'design';
+}
+
+export function applyWorkspaceLayoutChange({
+  next,
+  savedLayout,
+  isNarrow,
+  setMobilePaneOverride,
+  setSavedLayout,
+}: {
+  next: EditorLayout;
+  savedLayout: EditorLayout;
+  isNarrow: boolean;
+  setMobilePaneOverride: (override: MobilePaneOverride | null) => void;
+  setSavedLayout: (layout: EditorLayout) => void;
+}) {
+  if (
+    isNarrow &&
+    (savedLayout === 'side' || savedLayout === 'split') &&
+    (next === 'design' || next === 'output')
+  ) {
+    setMobilePaneOverride({ baseLayout: savedLayout, pane: next });
+
+    return;
+  }
+
+  setMobilePaneOverride(null);
+  setSavedLayout(next);
+}
+
 export function EditorLayoutControl({
   value,
   onChange,
@@ -36,13 +80,11 @@ export function EditorLayoutControl({
   onChange: (layout: EditorLayout) => void;
 }) {
   const { t } = useTranslation();
-  const isNarrow = useSyncExternalStore(subscribeNarrowViewport, getNarrowViewportSnapshot);
-  const effectiveValue: EditorLayout = isNarrow && value === 'side' ? 'split' : value;
 
   return (
     <div className="flex shrink-0 gap-0.5" role="group" aria-label={t('editorLayout.label')}>
       {LAYOUTS.map(({ layout, Icon }) => {
-        const isActive = effectiveValue === layout;
+        const isActive = value === layout;
 
         return (
           <Button
@@ -55,7 +97,7 @@ export function EditorLayoutControl({
             onClick={() => onChange(layout)}
             className={cn(
               'h-8 w-8 text-muted-foreground',
-              layout === 'side' && 'hidden sm:inline-flex',
+              (layout === 'side' || layout === 'split') && 'hidden sm:inline-flex',
               isActive && 'lm-hatch text-foreground',
             )}
           >

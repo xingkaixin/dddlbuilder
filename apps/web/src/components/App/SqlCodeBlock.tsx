@@ -88,7 +88,7 @@ export function SqlCodeBlock({ code, activeLine, language = 'sql' }: SqlCodeBloc
 
   const content = (
     <pre
-      className="overflow-auto font-mono text-[13px] leading-[22px] whitespace-pre-wrap"
+      className="[overflow-wrap:anywhere] font-mono text-[13px] leading-[22px] whitespace-pre-wrap sm:overflow-auto sm:[overflow-wrap:normal]"
       style={{ color: highlighted.fg }}
     >
       <code style={{ fontFamily: 'inherit' }}>
