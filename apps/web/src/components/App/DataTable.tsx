@@ -30,6 +30,7 @@ import { useDataTableClipboard } from './table/useDataTableClipboard';
 import { useFieldRowMutations } from './table/useFieldRowMutations';
 import { useFieldTypeChangeGuard } from './table/useFieldTypeChangeGuard';
 import { DangerousChangeDialog } from './table/DangerousChangeDialog';
+import { MobileFieldList } from './table/MobileFieldList';
 import { useSortableFieldRows } from './table/useSortableFieldRows';
 import { useTimers } from '@/hooks/useTimers';
 import { usePreferencesStore } from '@/stores/preferencesStore';
@@ -200,6 +201,8 @@ const SortableDataRow = memo<SortableDataRowProps>(function SortableDataRow({
                 left: isFrozen ? getStickyLeft(colIndex) : undefined,
               }}
               onPointerDown={(event) => {
+                // Avoid hijacking touch scrolls or popping the software keyboard on touch-capable screens.
+                if (event.pointerType === 'touch') return;
                 if (event.button !== 0 || !cell.column.columnDef.meta?.editable) return;
                 if (!isCellContentEvent(event)) return;
 
@@ -418,6 +421,24 @@ export const DataTable = memo<DataTableProps>(
       onAddRows(safeAddCount);
     }, [onAddRows, safeAddCount]);
 
+    const handleAddSingleMobileRow = useCallback(() => {
+      const prevIds = new Set(getEditorRows().map((row) => row.id));
+      onAddRows(1);
+      const updatedRows = getEditorRows();
+      const addedIndex = updatedRows.findIndex((row) => !prevIds.has(row.id));
+
+      if (addedIndex < 0) return null;
+
+      return { rowIndex: addedIndex, rowId: updatedRows[addedIndex].id };
+    }, [onAddRows]);
+
+    const handleRemoveSingleRow = useCallback(
+      (rowIndex: number) => {
+        onRemoveRow(rowIndex, 1);
+      },
+      [onRemoveRow],
+    );
+
     return (
       <div
         className={cn(
@@ -456,10 +477,26 @@ export const DataTable = memo<DataTableProps>(
           </output>
         )}
 
+        <div className="@min-[640px]/editor:hidden">
+          <MobileFieldList
+            rows={rows}
+            setRows={setRows}
+            rowWarnings={rowWarnings}
+            dbType={dbType}
+            highlightedRowIndex={highlightedRowIndex}
+            onSelectFieldId={setActiveFieldId}
+            onUpdateField={guardedUpdateCellValue}
+            onUpdateEnumValues={updateEnumValues}
+            onAddSingleRow={handleAddSingleMobileRow}
+            onRemoveRow={handleRemoveSingleRow}
+            onDragResult={handleDragResult}
+          />
+        </div>
+
         <section
           ref={tableRef}
           aria-label={t('dataTable.ariaLabel')}
-          className="relative overflow-auto py-2"
+          className="relative hidden overflow-auto py-2 @min-[640px]/editor:block"
         >
           <p id="field-config-table-description" className="sr-only">
             {t('dataTable.ariaDescription')}

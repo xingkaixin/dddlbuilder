@@ -62,7 +62,7 @@ function FieldColumnsMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="tool">
+        <Button variant="ghost" size="tool" className="hidden @min-[640px]/editor:inline-flex">
           <Columns3Cog className="h-3.5 w-3.5" />
           {t('dataTable.columns')}
         </Button>
@@ -115,7 +115,7 @@ export function DataTableToolbar({
         <Button
           variant="outline"
           aria-expanded={toolsOpen}
-          aria-controls={`${toolsId} ${freezeId}`}
+          aria-controls={toolsId}
           onClick={toggleTools}
           className="h-11 gap-1.5 px-2 text-xs @min-[640px]/editor:hidden"
         >
@@ -217,10 +217,7 @@ export function DataTableToolbar({
         <div className="contents @min-[640px]/editor:flex @min-[640px]/editor:flex-wrap @min-[640px]/editor:items-center @min-[640px]/editor:gap-2">
           <div
             id={freezeId}
-            className={cn(
-              'order-3 h-11 items-center rounded-md border bg-background @min-[640px]/editor:order-none @min-[640px]/editor:flex @min-[640px]/editor:h-7',
-              toolsOpen ? 'flex' : 'hidden',
-            )}
+            className="hidden h-7 items-center rounded-md border bg-background @min-[640px]/editor:flex"
           >
             <div className="flex h-full items-center gap-2 border-r bg-muted/30 px-2 pl-2.5">
               <Tooltip>

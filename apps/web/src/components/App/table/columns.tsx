@@ -18,7 +18,14 @@ import type { EditableFieldKey, UpdateEditableField } from './useFieldRowMutatio
 
 const columnHelper = createColumnHelper<FieldTableFeatures, FieldRow>();
 
-const LOGICAL_ENUM_BASES = new Set(['tinyint', 'smallint', 'int', 'bigint', 'char', 'varchar']);
+export const LOGICAL_ENUM_BASES = new Set([
+  'tinyint',
+  'smallint',
+  'int',
+  'bigint',
+  'char',
+  'varchar',
+]);
 const EDITABLE_FIELD_KEYS = [
   'fieldName',
   'fieldComment',
