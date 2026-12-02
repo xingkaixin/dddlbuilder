@@ -1,5 +1,5 @@
 diff --git a/dist/index.mjs b/dist/index.mjs
-index fd9479aab5d0473acc1e0fba8098db0983abf3ab..b6a6187363b13387b1a02c4a04dac2bae29b996c 100644
+index fd9479a..b6a6187 100644
 --- a/dist/index.mjs
 +++ b/dist/index.mjs
 @@ -115,8 +115,7 @@ const drizzleAdapter = (db, config) => {
