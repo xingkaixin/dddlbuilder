@@ -1,8 +1,8 @@
 import { useReducer, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
-import { Loader2 } from '@/components/icons';
 import { Button } from '@/components/ui/button';
+import { FieldMessage } from '@/components/ui/field-message';
 import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
 import { useAuthActions } from '@/auth/AuthSessionProvider';
@@ -167,31 +167,30 @@ export function EmailVerificationForm({
             ))}
           </InputOTPGroup>
         </InputOTP>
-        <p id="auth-otp-hint" className="text-xs text-muted-foreground">
-          {t('header.auth.otpHint')}
-        </p>
-        {error && (
-          <p id="auth-otp-error" role="alert" className="text-sm text-destructive">
-            {error}
-          </p>
-        )}
+        <FieldMessage
+          id={error ? 'auth-otp-error' : 'auth-otp-hint'}
+          error={error}
+          hint={t('header.auth.otpHint')}
+        />
       </div>
       <div className="grid gap-2">
-        <Button type="submit" disabled={pending || otp.length !== 6}>
-          {request.status === 'verifying' && (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-          )}
+        <Button
+          type="submit"
+          loading={request.status === 'verifying'}
+          loadingLabel={t('header.auth.verifyCode')}
+          disabled={pending || otp.length !== 6}
+        >
           {t('header.auth.verifyCode')}
         </Button>
         <Button
           type="button"
           variant="ghost"
+          className="tabular-nums"
           onClick={handleResend}
+          loading={request.status === 'resending'}
+          loadingLabel={t('header.auth.resendVerification')}
           disabled={pending || resendSeconds > 0}
         >
-          {request.status === 'resending' && (
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-          )}
           {resendSeconds > 0
             ? t('header.auth.resendCodeIn', { count: resendSeconds })
             : t('header.auth.resendVerification')}

@@ -7,6 +7,7 @@ import {
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { AlertCircle, CheckCircle2, Download, IconSwap } from '@/components/icons';
+import { FieldMessage } from '@/components/ui/field-message';
 import { isDatabaseType, type DatabaseType } from '@ddlbuilder/shared-types';
 import type { ImportMode, ValidationResult } from './types';
 import type { ImportSourceType } from '../../utils/importLimits';
@@ -212,7 +213,7 @@ export function SqlInputStep({
             }}
             className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
           />
-          {file && <p className="text-xs text-muted-foreground">{file.name}</p>}
+          <FieldMessage hint={file?.name} />
         </div>
       )}
       {sourceType !== 'excel' && (
@@ -235,40 +236,48 @@ export function SqlInputStep({
           />
         </div>
       )}
-      {validationResult && (
-        <div
-          className={`flex items-start gap-2 rounded-md p-3 text-sm ${
-            validationResult.success
-              ? 'bg-green-50 text-green-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-              : 'bg-destructive/10 text-destructive'
-          }`}
-        >
-          <IconSwap state={validationResult.success}>
-            {validationResult.success ? (
-              <CheckCircle2 className="h-5 w-5 shrink-0" />
-            ) : (
-              <AlertCircle className="h-5 w-5 shrink-0" />
-            )}
-          </IconSwap>
-          <div>
-            {validationResult.success ? (
-              <span className="font-medium">{t('importSql.validationPass')}</span>
-            ) : (
-              <>
-                <span className="font-medium">{t('importSql.validationFail')}</span>
-                {validationResult.lineNumber && (
-                  <span className="ml-2 text-muted-foreground">
-                    {t('importSql.lineNo', {
-                      line: validationResult.lineNumber,
-                    })}
-                  </span>
+      <div
+        className="lm-collapse"
+        data-open={validationResult ? 'true' : 'false'}
+        aria-hidden={!validationResult}
+      >
+        <div className="lm-collapse__inner">
+          {validationResult && (
+            <div
+              className={`flex items-start gap-2 rounded-md p-3 text-sm ${
+                validationResult.success
+                  ? 'bg-green-50 text-green-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+                  : 'bg-destructive/10 text-destructive'
+              }`}
+            >
+              <IconSwap state={validationResult.success}>
+                {validationResult.success ? (
+                  <CheckCircle2 className="h-5 w-5 shrink-0" />
+                ) : (
+                  <AlertCircle className="h-5 w-5 shrink-0" />
                 )}
-                <p className="mt-1">{validationResult.error}</p>
-              </>
-            )}
-          </div>
+              </IconSwap>
+              <div>
+                {validationResult.success ? (
+                  <span className="font-medium">{t('importSql.validationPass')}</span>
+                ) : (
+                  <>
+                    <span className="font-medium">{t('importSql.validationFail')}</span>
+                    {validationResult.lineNumber && (
+                      <span className="ml-2 text-muted-foreground tabular-nums">
+                        {t('importSql.lineNo', {
+                          line: validationResult.lineNumber,
+                        })}
+                      </span>
+                    )}
+                    <p className="mt-1">{validationResult.error}</p>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </>
   );
 }

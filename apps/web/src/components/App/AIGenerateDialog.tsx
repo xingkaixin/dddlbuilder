@@ -262,7 +262,7 @@ export const AIGenerateDialog = memo<AIGenerateDialogProps>(
 
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-hidden flex flex-col">
+        <DialogContent className="sm:max-w-[600px] min-h-[min(500px,80vh)] max-h-[80vh] overflow-hidden flex flex-col">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-primary" />
@@ -414,7 +414,7 @@ export const AIGenerateDialog = memo<AIGenerateDialogProps>(
                   <output
                     aria-live="polite"
                     aria-busy="true"
-                    className="flex items-center gap-2 text-xs text-muted-foreground"
+                    className="flex items-center gap-2 text-xs tabular-nums text-muted-foreground"
                   >
                     <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
                     {isStreaming
@@ -488,44 +488,51 @@ export const AIGenerateDialog = memo<AIGenerateDialogProps>(
                       total: templates.length,
                     })}
                   </button>
-                  {showTemplateSelection && (
-                    <div className="mt-2 space-y-1.5 pl-5">
-                      <button
-                        type="button"
-                        className="text-xs text-primary hover:underline"
-                        onClick={toggleAllTemplates}
-                      >
-                        {selectedTemplateIds.size === templates.length
-                          ? t('aiGenerate.unselectAll')
-                          : t('aiGenerate.selectAll')}
-                      </button>
-                      {templates.map((template) => (
-                        <div
-                          key={template.id}
-                          className="flex items-center gap-2 text-xs cursor-pointer"
-                          onClick={() => toggleTemplate(template.id)}
+                  <div
+                    className="lm-collapse"
+                    data-open={showTemplateSelection ? 'true' : 'false'}
+                    aria-hidden={!showTemplateSelection}
+                    inert={!showTemplateSelection}
+                  >
+                    <div className="lm-collapse__inner">
+                      <div className="mt-2 space-y-1.5 pl-5">
+                        <button
+                          type="button"
+                          className="text-xs text-primary hover:underline"
+                          onClick={toggleAllTemplates}
                         >
-                          <Checkbox
-                            id={`template-${template.id}`}
-                            checked={selectedTemplateIds.has(template.id)}
-                            onClick={(e) => e.stopPropagation()}
-                            onCheckedChange={() => toggleTemplate(template.id)}
-                          />
-                          <span className="font-medium">{template.name}</span>
-                          {template.description && (
-                            <span className="text-muted-foreground truncate max-w-[150px]">
-                              - {template.description}
+                          {selectedTemplateIds.size === templates.length
+                            ? t('aiGenerate.unselectAll')
+                            : t('aiGenerate.selectAll')}
+                        </button>
+                        {templates.map((template) => (
+                          <div
+                            key={template.id}
+                            className="flex items-center gap-2 text-xs cursor-pointer"
+                            onClick={() => toggleTemplate(template.id)}
+                          >
+                            <Checkbox
+                              id={`template-${template.id}`}
+                              checked={selectedTemplateIds.has(template.id)}
+                              onClick={(e) => e.stopPropagation()}
+                              onCheckedChange={() => toggleTemplate(template.id)}
+                            />
+                            <span className="font-medium">{template.name}</span>
+                            {template.description && (
+                              <span className="text-muted-foreground truncate max-w-[150px]">
+                                - {template.description}
+                              </span>
+                            )}
+                            <span className="text-muted-foreground/60 tabular-nums">
+                              {t('aiGenerate.templateFields', {
+                                count: getTemplateFieldCount(template),
+                              })}
                             </span>
-                          )}
-                          <span className="text-muted-foreground/60">
-                            {t('aiGenerate.templateFields', {
-                              count: getTemplateFieldCount(template),
-                            })}
-                          </span>
-                        </div>
-                      ))}
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               ) : (
                 <span className="text-xs text-muted-foreground">
@@ -536,7 +543,7 @@ export const AIGenerateDialog = memo<AIGenerateDialogProps>(
               <div className="flex flex-wrap items-center justify-end gap-2">
                 <span
                   id="ai-generate-input-counter"
-                  className="text-xs text-muted-foreground"
+                  className="min-w-[8ch] text-right text-xs tabular-nums text-muted-foreground"
                   aria-live="polite"
                 >
                   {input.length}/{MAX_INPUT_LENGTH}

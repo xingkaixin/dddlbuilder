@@ -7,6 +7,7 @@ import { useEditorStore } from '@/stores/editorStore';
 import { useSavedTables } from '@/hooks/useSavedTables';
 import { useWorkspaceScope } from '@/hooks/useWorkspaceScope';
 import { Button } from '@/components/ui/button';
+import { FieldMessage } from '@/components/ui/field-message';
 import { Input } from '@/components/ui/input';
 import {
   Dialog,
@@ -452,11 +453,9 @@ export function FieldStandardsDialog({ onClose }: { onClose: () => void }) {
                         </table>
                       </div>
                     </div>
-                    {nameConflict && (
-                      <p role="alert" className="text-sm text-destructive">
-                        {t('fieldStandards.nameConflict')}
-                      </p>
-                    )}
+                    <FieldMessage
+                      error={nameConflict ? t('fieldStandards.nameConflict') : undefined}
+                    />
                     <div className="flex flex-wrap gap-2">
                       <Button disabled={!target || !!nameConflict} onClick={apply}>
                         {t('fieldStandards.apply')}

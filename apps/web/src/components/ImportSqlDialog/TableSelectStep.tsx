@@ -26,7 +26,7 @@ export function TableSelectStep({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <div className="text-sm text-muted-foreground">
+        <div className="text-sm tabular-nums text-muted-foreground">
           {t('importSql.batch.selectedCount', {
             selected: selectedCount,
             total: tables.length,
@@ -104,13 +104,13 @@ export function TableSelectStep({
                       )}
                     </div>
                   </td>
-                  <td className="px-3 py-2 text-right text-muted-foreground">
+                  <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">
                     {table.fields.length}
                   </td>
-                  <td className="px-3 py-2 text-right text-muted-foreground">
+                  <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">
                     {table.indexes.length}
                   </td>
-                  <td className="px-3 py-2 text-right text-muted-foreground">
+                  <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">
                     {table.foreignKeys.length}
                   </td>
                 </tr>

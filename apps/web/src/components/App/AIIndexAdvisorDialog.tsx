@@ -1,6 +1,7 @@
 import { memo, useMemo, useReducer } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { FieldMessage } from '@/components/ui/field-message';
 import {
   Dialog,
   DialogContent,
@@ -17,7 +18,7 @@ import type {
   AIIndexAdvisorRecommendationCategory,
   AIIndexAdvisorResult,
 } from '@ddlbuilder/shared-types';
-import { AiIndex, ListPlus, Loader2 } from '@/components/icons';
+import { AiIndex, ListPlus } from '@/components/icons';
 import { useTranslation } from 'react-i18next';
 
 interface AIIndexAdvisorDialogProps {
@@ -65,7 +66,7 @@ export const AIIndexAdvisorDialog = memo<AIIndexAdvisorDialogProps>(
 
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="flex max-h-[86vh] w-[min(760px,calc(100vw-2rem))] max-w-none flex-col overflow-hidden">
+        <DialogContent className="flex min-h-[min(420px,86vh)] max-h-[86vh] w-[min(760px,calc(100vw-2rem))] max-w-none flex-col overflow-hidden">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <AiIndex className="h-5 w-5 text-primary" />
@@ -74,7 +75,7 @@ export const AIIndexAdvisorDialog = memo<AIIndexAdvisorDialogProps>(
             <DialogDescription>{t('aiIndexAdvisor.description')}</DialogDescription>
           </DialogHeader>
 
-          <div className="grid min-h-0 gap-4 overflow-y-auto pr-1">
+          <div className="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto pr-1">
             <div className="space-y-2">
               <Label htmlFor="ai-index-query-patterns">{t('aiIndexAdvisor.queryLabel')}</Label>
               {blockingMessage && (
@@ -95,11 +96,7 @@ export const AIIndexAdvisorDialog = memo<AIIndexAdvisorDialogProps>(
                 disabled={Boolean(blockingMessage)}
                 className="min-h-36 resize-y font-mono text-xs"
               />
-              {error && (
-                <p className="text-xs text-destructive" role="alert">
-                  {error}
-                </p>
-              )}
+              <FieldMessage error={error} />
             </div>
 
             {result && (
@@ -180,9 +177,13 @@ export const AIIndexAdvisorDialog = memo<AIIndexAdvisorDialogProps>(
             <Button variant="outline" onClick={() => onOpenChange(false)}>
               {t('dialogs.save.cancel')}
             </Button>
-            <Button onClick={() => onAnalyze(queryPatterns)} disabled={!canAnalyze}>
-              {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
-              {isLoading ? t('aiIndexAdvisor.running') : t('aiIndexAdvisor.analyze')}
+            <Button
+              onClick={() => onAnalyze(queryPatterns)}
+              loading={isLoading}
+              loadingLabel={t('aiIndexAdvisor.running')}
+              disabled={!canAnalyze}
+            >
+              {t('aiIndexAdvisor.analyze')}
             </Button>
           </DialogFooter>
         </DialogContent>

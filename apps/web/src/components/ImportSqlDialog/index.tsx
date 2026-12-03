@@ -526,7 +526,7 @@ export function ImportSqlDialog({
       open={isOpen}
       onOpenChange={(nextOpen) => (nextOpen || !isImporting) && setOpen(nextOpen)}
     >
-      <DialogContent className="sm:max-w-[720px]">
+      <DialogContent className="flex max-h-[86vh] min-h-[min(500px,86vh)] flex-col overflow-y-auto sm:max-w-[720px]">
         <DialogHeader>
           <DialogTitle>{t('importSql.title')}</DialogTitle>
           <DialogDescription>{t('importSql.description')}</DialogDescription>
@@ -546,7 +546,7 @@ export function ImportSqlDialog({
                 <div
                   className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
                     step === s.key
-                      ? 'bg-primary text-primary-foreground shadow-md ring-2 ring-primary/20'
+                      ? 'border border-transparent bg-primary text-primary-foreground shadow-md ring-2 ring-primary/20'
                       : currentStepIndex > i
                         ? 'border border-green-200 bg-green-100 text-green-700 dark:border-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200'
                         : 'bg-muted text-muted-foreground border border-border'
@@ -572,7 +572,7 @@ export function ImportSqlDialog({
           </div>
         </div>
 
-        <div className="grid gap-4 py-4">
+        <div className="grid flex-1 content-start gap-4 py-4">
           {step === 'validate' && (
             <SqlInputStep
               selectedDbType={selectedDbType}
@@ -649,8 +649,13 @@ export function ImportSqlDialog({
               <Button variant="outline" onClick={() => setOpen(false)}>
                 {t('importSql.cancel')}
               </Button>
-              <Button onClick={handleNext} disabled={!canGoNext}>
-                {isValidating ? t('importSql.validating') : t('importSql.next')}
+              <Button
+                onClick={handleNext}
+                loading={isValidating}
+                loadingLabel={t('importSql.validating')}
+                disabled={!canGoNext}
+              >
+                {t('importSql.next')}
               </Button>
             </>
           )}
@@ -687,8 +692,12 @@ export function ImportSqlDialog({
               <Button variant="outline" onClick={handleBack} disabled={isImporting}>
                 {t('importSql.previous')}
               </Button>
-              <Button onClick={handleConfirmBatchImport} disabled={isImporting}>
-                {isImporting ? t('importSql.batch.importing') : t('importSql.batch.confirmImport')}
+              <Button
+                onClick={handleConfirmBatchImport}
+                loading={isImporting}
+                loadingLabel={t('importSql.batch.importing')}
+              >
+                {t('importSql.batch.confirmImport')}
               </Button>
             </>
           )}

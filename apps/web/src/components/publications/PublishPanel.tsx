@@ -259,11 +259,9 @@ export function PublishPanel({
           </Button>
         </p>
       )}
-      {notice && (
-        <p role="status" className="text-sm">
-          {t(notice)}
-        </p>
-      )}
+      <p role={notice ? 'status' : undefined} className="min-h-5 text-sm leading-5">
+        {notice ? t(notice) : '\u00A0'}
+      </p>
     </section>
   );
 }

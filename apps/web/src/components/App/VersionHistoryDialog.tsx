@@ -293,12 +293,13 @@ export const VersionHistoryDialog = memo<VersionHistoryDialogProps>(
               </DialogDescription>
             </DialogHeader>
 
-            {versions.length > 0 && (
+            {(loading || versions.length > 0) && (
               <div className="grid shrink-0 grid-cols-[1fr_1fr_auto] items-end gap-2 border-b pb-3">
                 <label className="space-y-1 text-xs font-medium text-muted-foreground">
                   <span>{t('versionHistory.startTime')}</span>
                   <Input
                     type="date"
+                    disabled={loading}
                     value={startTime}
                     min={
                       versions.length
@@ -319,6 +320,7 @@ export const VersionHistoryDialog = memo<VersionHistoryDialogProps>(
                   <span>{t('versionHistory.endTime')}</span>
                   <Input
                     type="date"
+                    disabled={loading}
                     value={endTime}
                     min={
                       startTime ||
@@ -398,7 +400,7 @@ export const VersionHistoryDialog = memo<VersionHistoryDialogProps>(
                           )}
                         >
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-medium">
+                            <span className="text-sm font-medium tabular-nums">
                               v{versions.length - index}
                               {isLatest && (
                                 <span className="ml-1.5 rounded bg-green-500/10 px-1.5 py-0.5 text-[10px] text-green-600">
@@ -411,7 +413,7 @@ export const VersionHistoryDialog = memo<VersionHistoryDialogProps>(
                                 </span>
                               )}
                             </span>
-                            <span className="text-xs text-muted-foreground">
+                            <span className="text-xs tabular-nums text-muted-foreground">
                               {formatDate(v.createdAt, resolvedLocale, (time) =>
                                 t('reviewHistory.today', { time }),
                               )}

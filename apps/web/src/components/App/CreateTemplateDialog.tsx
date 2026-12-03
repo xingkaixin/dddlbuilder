@@ -8,6 +8,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { FieldMessage } from '@/components/ui/field-message';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useTranslation } from 'react-i18next';
@@ -156,17 +157,19 @@ export const CreateTemplateDialog = memo<CreateTemplateDialogProps>(
                 placeholder={t('templateManager.createFromFieldsDialog.descriptionPlaceholder')}
               />
             </div>
-            {error && <p className="text-sm text-destructive">{error}</p>}
+            <FieldMessage error={error} />
           </div>
 
           <DialogFooter>
             <Button variant="outline" onClick={() => onOpenChange(false)}>
               {t('templateManager.createFromFieldsDialog.cancel')}
             </Button>
-            <Button onClick={handleConfirm} disabled={loading}>
-              {loading
-                ? t('templateManager.createFromFieldsDialog.creating')
-                : t('templateManager.createFromFieldsDialog.create')}
+            <Button
+              onClick={handleConfirm}
+              loading={loading}
+              loadingLabel={t('templateManager.createFromFieldsDialog.creating')}
+            >
+              {t('templateManager.createFromFieldsDialog.create')}
             </Button>
           </DialogFooter>
         </DialogContent>

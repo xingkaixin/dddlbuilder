@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { copyText } from '@/utils/clipboard';
 import { useToast } from '@/hooks/useToast';
 import { useTranslation } from 'react-i18next';
+import { SqlCodeBlockFallback } from './ddl-output/OutputPrimitives';
 
 const SqlCodeBlock = lazy(() =>
   import('./SqlCodeBlock').then((m) => ({ default: m.SqlCodeBlock })),
@@ -345,11 +346,7 @@ export const DiffDialog = memo<DiffDialogProps>(({ open, onOpenChange, diff, onC
                 </Button>
               </div>
               <div className="max-h-48 overflow-auto rounded-md border bg-muted/30">
-                <Suspense
-                  fallback={
-                    <pre className="m-0 whitespace-pre-wrap p-3 font-mono text-xs">{alterDDL}</pre>
-                  }
-                >
+                <Suspense fallback={<SqlCodeBlockFallback code={alterDDL} />}>
                   <SqlCodeBlock code={alterDDL} />
                 </Suspense>
               </div>
@@ -389,13 +386,7 @@ export const DiffDialog = memo<DiffDialogProps>(({ open, onOpenChange, diff, onC
                     </Button>
                   </div>
                   <div className="max-h-48 overflow-auto rounded-md border border-[var(--line-faint)]">
-                    <Suspense
-                      fallback={
-                        <pre className="m-0 whitespace-pre-wrap p-3 font-mono text-xs">
-                          {rollbackDDL}
-                        </pre>
-                      }
-                    >
+                    <Suspense fallback={<SqlCodeBlockFallback code={rollbackDDL} />}>
                       <SqlCodeBlock code={rollbackDDL} />
                     </Suspense>
                   </div>

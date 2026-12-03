@@ -115,8 +115,13 @@ export const CreateTableTemplateDialog = memo<CreateTableTemplateDialogProps>(
             <Button variant="outline" onClick={() => onOpenChange(false)}>
               {t('tableTemplate.create.cancel')}
             </Button>
-            <Button onClick={() => void handleConfirm()} disabled={!name.trim() || saving}>
-              {saving ? t('tableTemplate.create.saving') : t('tableTemplate.create.save')}
+            <Button
+              onClick={() => void handleConfirm()}
+              loading={saving}
+              loadingLabel={t('tableTemplate.create.saving')}
+              disabled={!name.trim()}
+            >
+              {t('tableTemplate.create.save')}
             </Button>
           </DialogFooter>
         </DialogContent>

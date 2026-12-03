@@ -154,8 +154,8 @@ export function AppWorkspace({ model }: AppWorkspaceProps) {
             )}
             <div className="flex min-h-0 flex-1 flex-col pb-[var(--mobile-nav-clearance)] sm:overflow-auto sm:pb-0">
               {view.shouldShowWorkspaceSkeleton ? (
-                <div className="p-3 sm:p-4">
-                  <MainWorkspaceSkeleton />
+                <div className="flex min-h-0 flex-1 flex-col">
+                  <MainWorkspaceSkeleton layout={effectiveLayout} />
                 </div>
               ) : !view.hasTabs && !view.isShareView ? (
                 <WorkspaceEmptyState {...emptyState} toolActions={toolActions} />

@@ -1,51 +1,64 @@
 import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@/components/ui/skeleton';
+import { cn } from '@/lib/utils';
+import { useAppUiStore } from '@/stores/appUiStore';
+import { usePreferencesStore, type EditorLayout } from '@/stores/preferencesStore';
+import { resolveWorkspaceLayout, useNarrowViewport } from './EditorLayoutControl';
 
 const FIELD_ROW_COUNT = 6;
 
-export function MainWorkspaceSkeleton() {
+export function MainWorkspaceSkeleton({ layout: layoutProp }: { layout?: EditorLayout } = {}) {
   const { t } = useTranslation();
+  const isNarrow = useNarrowViewport();
+  const storedLayout = usePreferencesStore((state) => state.layout);
+  const mobilePaneOverride = useAppUiStore((state) => state.mobilePaneOverride);
+  const layout = layoutProp ?? resolveWorkspaceLayout(storedLayout, isNarrow, mobilePaneOverride);
+  const paired = layout === 'side' || layout === 'split';
 
   return (
-    <div className="t-loading-surface flex flex-col gap-4 xl:flex-row" aria-busy="true">
+    <div
+      className="t-loading-surface @container/editor flex min-h-0 flex-1 flex-col bg-background"
+      aria-busy="true"
+    >
       <output className="sr-only" aria-live="polite">
         {t('app.loadingWorkspace')}
       </output>
 
-      <div className="min-w-0 flex-1">
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
-          <section
-            data-testid="main-skeleton-table-config"
-            className="relative rounded-lg border bg-card/95 shadow-lg shadow-primary/5"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-primary/10 px-4 py-3.5">
-              <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary">
-                {t('tableConfig.title')}
-              </span>
-              <span className="text-xs text-muted-foreground">{t('app.loadingWorkspace')}</span>
-            </div>
-            <div className="p-4">
-              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                <div className="space-y-3">
-                  <p className="text-sm font-medium text-foreground">
-                    {t('tableConfig.tableName')}
-                  </p>
-                  <Skeleton className="h-10 w-full" />
-                </div>
-                <div className="space-y-3">
-                  <p className="text-sm font-medium text-foreground">
-                    {t('tableConfig.tableComment')}
-                  </p>
-                  <Skeleton className="h-10 w-full" />
-                </div>
-                <div className="space-y-3">
-                  <p className="text-sm font-medium text-foreground">{t('tableConfig.dbType')}</p>
-                  <Skeleton className="h-10 w-full" />
-                </div>
-              </div>
-            </div>
-          </section>
+      <div className="shrink-0 px-4 pb-2 pt-2.5">
+        <section
+          data-testid="main-skeleton-table-config"
+          className="flex min-h-12 flex-wrap items-center justify-between gap-3 rounded-lg border border-border/60 bg-card/80 px-3 py-2"
+        >
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <Skeleton className="h-8 w-44 max-w-full" />
+            <Skeleton className="hidden h-7 w-52 sm:block" />
+          </div>
+          <div className="flex items-center gap-2">
+            <Skeleton className="h-9 w-36" />
+            <Skeleton className="hidden h-8 w-16 md:block" />
+            <Skeleton className="h-9 w-20" />
+          </div>
+        </section>
+      </div>
 
+      <div
+        className={cn(
+          'flex min-h-0 flex-1 flex-col sm:overflow-auto',
+          layout === 'side'
+            ? '@min-[980px]/editor:flex-row @min-[980px]/editor:overflow-hidden'
+            : 'sm:overflow-hidden',
+        )}
+      >
+        <div
+          hidden={layout === 'output'}
+          className={cn(
+            'lm-scroll-gutter min-h-0 min-w-0 overflow-x-clip px-4 pb-2 sm:overflow-auto',
+            layout === 'design' && 'flex-1',
+            layout === 'split' && 'sm:min-h-0',
+            layout === 'side' && 'sm:min-h-[26rem] sm:shrink-0 @min-[980px]/editor:min-h-0',
+          )}
+          style={paired ? { flexBasis: '55%' } : undefined}
+        >
           <section
             data-testid="main-skeleton-fields"
             className="relative min-h-[420px] rounded-lg border bg-card/95 shadow-lg shadow-primary/5"
@@ -112,35 +125,70 @@ export function MainWorkspaceSkeleton() {
             </div>
           </section>
         </div>
+
+        {paired && (
+          <div
+            aria-hidden="true"
+            className={cn(
+              'hidden shrink-0 items-center justify-center',
+              layout === 'side' ? 'w-3 @min-[980px]/editor:flex' : 'h-3 sm:flex',
+            )}
+          >
+            <span className={cn('bg-border', layout === 'side' ? 'h-full w-px' : 'h-px w-full')} />
+          </div>
+        )}
+
+        <div
+          hidden={layout === 'design'}
+          className={cn(
+            'lm-scroll-gutter min-h-0 min-w-0 flex-1 overflow-x-clip px-4 pb-2 sm:overflow-auto',
+            layout === 'split' && 'sm:min-h-0 sm:shrink',
+            layout === 'side' &&
+              'sm:min-h-[20rem] sm:shrink-0 @min-[980px]/editor:min-h-0 @min-[980px]/editor:shrink',
+          )}
+        >
+          <section
+            data-testid="main-skeleton-ddl-output"
+            className="relative flex h-full w-full flex-col rounded-lg border bg-card/95 shadow-lg shadow-primary/5"
+          >
+            <div className="border-b border-primary/10 p-4">
+              <div className="grid w-full grid-cols-2 gap-1 rounded-md bg-muted p-1 text-sm">
+                <span className="rounded bg-background px-3 py-2 font-medium text-foreground">
+                  {t('ddlOutput.ddlTab')}
+                </span>
+                <span className="rounded px-3 py-2 text-muted-foreground">
+                  {t('ddlOutput.dclTab')}
+                </span>
+              </div>
+            </div>
+
+            <div className="border-b border-primary/10 px-4 py-2">
+              <p className="text-sm font-semibold">{t('ddlOutput.ddlTitle')}</p>
+            </div>
+
+            <div className="flex-1 space-y-2 p-4">
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-11/12" />
+              <Skeleton className="h-4 w-5/6" />
+              <Skeleton className="h-4 w-10/12" />
+              <Skeleton className="h-4 w-4/6" />
+              <Skeleton className="h-4 w-9/12" />
+              <Skeleton className="h-4 w-3/6" />
+            </div>
+          </section>
+        </div>
       </div>
 
-      <section
-        data-testid="main-skeleton-ddl-output"
-        className="relative flex w-full flex-col rounded-lg border bg-card/95 shadow-lg shadow-primary/5 xl:w-[34rem] xl:shrink-0 2xl:w-[38rem]"
+      <footer
+        aria-hidden="true"
+        className="flex h-8 shrink-0 items-center justify-between gap-4 bg-muted px-4"
       >
-        <div className="border-b border-primary/10 p-4">
-          <div className="grid w-full grid-cols-2 gap-1 rounded-md bg-muted p-1 text-sm">
-            <span className="rounded bg-background px-3 py-2 font-medium text-foreground">
-              {t('ddlOutput.ddlTab')}
-            </span>
-            <span className="rounded px-3 py-2 text-muted-foreground">{t('ddlOutput.dclTab')}</span>
-          </div>
+        <Skeleton className="h-3.5 w-28" />
+        <div className="flex items-center gap-4">
+          <Skeleton className="h-3.5 w-16" />
+          <Skeleton className="h-3.5 w-14" />
         </div>
-
-        <div className="border-b border-primary/10 px-4 py-2">
-          <p className="text-sm font-semibold">{t('ddlOutput.ddlTitle')}</p>
-        </div>
-
-        <div className="flex-1 space-y-2 p-4">
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-11/12" />
-          <Skeleton className="h-4 w-5/6" />
-          <Skeleton className="h-4 w-10/12" />
-          <Skeleton className="h-4 w-4/6" />
-          <Skeleton className="h-4 w-9/12" />
-          <Skeleton className="h-4 w-3/6" />
-        </div>
-      </section>
+      </footer>
     </div>
   );
 }

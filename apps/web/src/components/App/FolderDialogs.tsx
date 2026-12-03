@@ -18,6 +18,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
+import { FieldMessage } from '@/components/ui/field-message';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { FolderTreeNode } from '@/hooks/useFolders';
@@ -127,17 +128,19 @@ export const FolderDialog = memo<FolderDialogProps>(
                 placeholder={t('savedTables.folderDialog.namePlaceholder')}
                 autoFocus
               />
-              {error && <p className="text-sm text-destructive">{error}</p>}
+              <FieldMessage error={error} />
             </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>
               {t('savedTables.folderDialog.cancel')}
             </Button>
-            <Button onClick={handleConfirm} disabled={loading}>
-              {loading
-                ? t('savedTables.folderDialog.processing')
-                : t('savedTables.folderDialog.confirm')}
+            <Button
+              onClick={handleConfirm}
+              loading={loading}
+              loadingLabel={t('savedTables.folderDialog.processing')}
+            >
+              {t('savedTables.folderDialog.confirm')}
             </Button>
           </DialogFooter>
         </DialogContent>

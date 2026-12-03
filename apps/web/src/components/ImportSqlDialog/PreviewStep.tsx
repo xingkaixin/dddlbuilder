@@ -66,7 +66,7 @@ export function PreviewStep({
           <tbody>
             {parsedResult.fields.map((field, index) => (
               <tr key={index} className="border-t">
-                <td className="px-2 py-2 text-center">{index + 1}</td>
+                <td className="px-2 py-2 text-center tabular-nums">{index + 1}</td>
                 <td className="px-2 py-2">
                   <Input
                     value={field.name}

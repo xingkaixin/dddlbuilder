@@ -8,6 +8,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { FieldMessage } from '@/components/ui/field-message';
 import { useAuthIdentity } from '@/auth/AuthSessionProvider';
 import { useToast } from '@/hooks/useToast';
 import { useWorkspaceMigration } from '@/hooks/useWorkspaceMigration';
@@ -81,9 +82,7 @@ export function WorkspaceMigrationDialog() {
               })}
             </p>
           ) : null}
-          {workspaceMigration.error ? (
-            <p className="text-destructive">{workspaceMigration.error}</p>
-          ) : null}
+          <FieldMessage error={workspaceMigration.error} />
         </div>
         <DialogFooter>
           <Button
@@ -97,13 +96,13 @@ export function WorkspaceMigrationDialog() {
           <Button
             type="button"
             onClick={handleRunWorkspaceMigration}
-            disabled={workspaceMigration.running || workspaceMigration.checking}
+            loading={workspaceMigration.running}
+            loadingLabel={t('header.workspaceMigration.running')}
+            disabled={workspaceMigration.checking}
           >
-            {workspaceMigration.running
-              ? t('header.workspaceMigration.running')
-              : workspaceMigration.pending?.result.conflictCount
-                ? t('header.workspaceMigration.runWithCopies')
-                : t('header.workspaceMigration.run')}
+            {workspaceMigration.pending?.result.conflictCount
+              ? t('header.workspaceMigration.runWithCopies')
+              : t('header.workspaceMigration.run')}
           </Button>
         </DialogFooter>
       </DialogContent>

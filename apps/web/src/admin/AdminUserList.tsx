@@ -71,7 +71,7 @@ export function AdminUserList({ offset, onOffsetChange, onSelectUser }: AdminUse
                 <td className="px-4 py-3 font-mono text-xs">{user.email}</td>
                 <td className="px-4 py-3 text-center">{user.emailVerified ? '✓' : '—'}</td>
                 <td className="px-4 py-3 text-right tabular-nums">{user.balance}</td>
-                <td className="px-4 py-3 text-muted-foreground">
+                <td className="px-4 py-3 text-muted-foreground tabular-nums">
                   {new Date(user.createdAt).toLocaleDateString()}
                 </td>
                 <td className="px-4 py-3 text-center">

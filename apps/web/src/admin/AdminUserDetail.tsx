@@ -264,15 +264,15 @@ export function AdminUserDetailView({ userId, onBack }: AdminUserDetailProps) {
                   ? t('admin.detail.emailVerified')
                   : t('admin.detail.emailUnverified')}
               </span>
-              <span>
+              <span className="tabular-nums">
                 {t('admin.users.balance')}: {user.balance}
               </span>
-              <span>
+              <span className="tabular-nums">
                 {t('admin.users.createdAt')}:{' '}
                 {new Date(user.createdAt).toLocaleDateString(resolvedLocale)}
               </span>
               {user.lastActiveAt && (
-                <span>
+                <span className="tabular-nums">
                   {t('admin.detail.lastActive')}:{' '}
                   {new Date(user.lastActiveAt).toLocaleDateString(resolvedLocale)}
                 </span>
@@ -352,7 +352,9 @@ export function AdminUserDetailView({ userId, onBack }: AdminUserDetailProps) {
 
         <TabsContent value="credits" className="mt-4">
           {ledgerQuery.isPending ? (
-            <div className="py-8 text-center text-muted-foreground">...</div>
+            <div className="flex min-h-48 items-center justify-center text-muted-foreground">
+              ...
+            </div>
           ) : ledgerQuery.isError ? (
             <div className="py-8 text-center text-destructive">
               {t('admin.detail.errors.loadLedger')}
@@ -407,7 +409,7 @@ export function AdminUserDetailView({ userId, onBack }: AdminUserDetailProps) {
                           {formatSignedCreditAmount(item)}
                         </td>
                         <td className="px-4 py-3 text-right tabular-nums">{item.balanceAfter}</td>
-                        <td className="px-4 py-3 text-muted-foreground text-xs">
+                        <td className="px-4 py-3 text-xs tabular-nums text-muted-foreground">
                           {new Date(item.createdAt).toLocaleString(resolvedLocale)}
                         </td>
                       </tr>
@@ -421,7 +423,9 @@ export function AdminUserDetailView({ userId, onBack }: AdminUserDetailProps) {
 
         <TabsContent value="usage" className="mt-4">
           {usageQuery.isPending ? (
-            <div className="py-8 text-center text-muted-foreground">...</div>
+            <div className="flex min-h-48 items-center justify-center text-muted-foreground">
+              ...
+            </div>
           ) : usageQuery.isError ? (
             <div className="py-8 text-center text-destructive">
               {t('admin.detail.errors.loadUsage')}
@@ -478,7 +482,7 @@ export function AdminUserDetailView({ userId, onBack }: AdminUserDetailProps) {
                             {item.status}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-muted-foreground text-xs">
+                        <td className="px-4 py-3 text-xs tabular-nums text-muted-foreground">
                           {new Date(item.createdAt).toLocaleString(resolvedLocale)}
                         </td>
                       </tr>
@@ -486,7 +490,7 @@ export function AdminUserDetailView({ userId, onBack }: AdminUserDetailProps) {
                   )}
                 </tbody>
               </table>
-              <div className="border-t px-4 py-2 text-xs text-muted-foreground">
+              <div className="border-t px-4 py-2 text-xs tabular-nums text-muted-foreground">
                 {t('admin.detail.usage.total', { count: usageTotal })}
               </div>
             </div>

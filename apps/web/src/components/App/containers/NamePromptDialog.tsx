@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { FieldMessage } from '@/components/ui/field-message';
 import {
   Dialog,
   DialogContent,
@@ -53,9 +54,7 @@ export function NamePromptDialog({
   const hintId = `${inputId}-hint`;
   const errorId = `${inputId}-error`;
 
-  const describedBy = [disabledHint ? hintId : null, error ? errorId : null]
-    .filter(Boolean)
-    .join(' ');
+  const messageId = error ? errorId : disabledHint ? hintId : undefined;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -74,27 +73,18 @@ export function NamePromptDialog({
             }}
             placeholder={placeholder}
             disabled={Boolean(disabledHint)}
-            aria-describedby={describedBy || undefined}
+            aria-describedby={messageId}
           />
-          {disabledHint && (
-            <p id={hintId} className="text-xs text-muted-foreground">
-              {disabledHint}
-            </p>
-          )}
-          {error && (
-            <p
-              // Remount on a new message so the error takes focus again.
-              key={error}
-              id={errorId}
-              ref={focusOnMount}
-              tabIndex={-1}
-              role="alert"
-              aria-live="assertive"
-              className="text-xs text-destructive"
-            >
-              {error}
-            </p>
-          )}
+          <FieldMessage
+            // Remount on a new error message so the alert takes focus again.
+            key={error || 'hint'}
+            id={messageId}
+            error={error || undefined}
+            hint={disabledHint || undefined}
+            errorRef={focusOnMount}
+            errorTabIndex={-1}
+            assertive
+          />
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
