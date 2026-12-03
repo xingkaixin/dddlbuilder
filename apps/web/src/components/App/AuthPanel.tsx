@@ -64,7 +64,7 @@ export const AuthPanel = memo<AuthPanelProps>(
           <section className="rounded-lg border bg-background/65 p-3 shadow-sm">
             <div className="mb-3 flex items-center gap-2">
               <span className="h-4 w-1 rounded-full bg-primary" />
-              <h4 className="text-sm font-semibold text-foreground">
+              <h4 className="text-sm font-semibold tabular-nums text-foreground">
                 {t('authPanel.addedCount', { count: authObjects.length })}
               </h4>
             </div>

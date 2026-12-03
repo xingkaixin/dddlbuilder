@@ -2,6 +2,7 @@ import { EmptyTile } from '@/components/ui/feature-tile';
 import { followAppLink } from '@/lib/appNavigation';
 import { memo, useReducer } from 'react';
 import { Button } from '@/components/ui/button';
+import { FieldMessage } from '@/components/ui/field-message';
 import { Input } from '@/components/ui/input';
 import { X, Pencil, Link2, Plus } from '@/components/icons';
 import { cn } from '@/lib/utils';
@@ -245,9 +246,9 @@ export const ForeignKeyPanel = memo<ForeignKeyPanelProps>(({ availableFields }) 
                         type="button"
                         onClick={() => dispatch({ type: 'localFieldToggled', field })}
                         className={cn(
-                          'rounded-md border px-2.5 py-1 text-xs transition-all duration-200',
+                          'rounded-md border px-2.5 py-1 text-xs transition-colors duration-200',
                           draft.fields.includes(field)
-                            ? 'border-primary bg-primary/10 text-primary font-medium'
+                            ? 'lm-hatch border-primary text-primary'
                             : 'border-border bg-background text-muted-foreground hover:bg-muted',
                         )}
                       >
@@ -369,13 +370,15 @@ export const ForeignKeyPanel = memo<ForeignKeyPanelProps>(({ availableFields }) 
                 </div>
               </div>
 
-              {pendingIssue &&
-                (pendingIssue.kind === 'actions' ||
-                  (draft.fields.length > 0 && draft.refFields.length > 0)) && (
-                  <p role="alert" className="text-xs text-destructive">
-                    {t(`foreignKeyPanel.issues.${pendingIssue.kind}`)}
-                  </p>
-                )}
+              <FieldMessage
+                error={
+                  pendingIssue &&
+                  (pendingIssue.kind === 'actions' ||
+                    (draft.fields.length > 0 && draft.refFields.length > 0))
+                    ? t(`foreignKeyPanel.issues.${pendingIssue.kind}`)
+                    : undefined
+                }
+              />
 
               <div className="flex gap-2">
                 <Button
@@ -449,7 +452,7 @@ export const ForeignKeyPanel = memo<ForeignKeyPanelProps>(({ availableFields }) 
                             />
                           ) : (
                             <span
-                              className="break-all text-base font-semibold leading-snug transition-colors duration-200 group-hover/item:text-primary cursor-pointer hover:underline hover:decoration-dashed hover:underline-offset-4"
+                              className="inline-flex min-h-7 items-center break-all text-base font-semibold leading-snug transition-colors duration-200 group-hover/item:text-primary cursor-pointer hover:underline hover:decoration-dashed hover:underline-offset-4"
                               onDoubleClick={() =>
                                 dispatch({ type: 'nameEditStarted', id: fk.id, name: fk.name })
                               }

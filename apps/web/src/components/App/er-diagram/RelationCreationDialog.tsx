@@ -3,6 +3,7 @@ import { getForeignKeyActions } from '@ddlbuilder/ddl-core';
 import { AlertCircle, AlertTriangle, ArrowRight, Key, Link2 } from '@/components/icons';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { FieldMessage } from '@/components/ui/field-message';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
   Dialog,
@@ -475,12 +476,16 @@ export function RelationCreationDialog({
             </section>
           )}
 
-          {errorMessage && (
-            <p role="alert" className="flex items-start gap-2 text-sm text-destructive">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-              {errorMessage}
-            </p>
-          )}
+          <FieldMessage
+            error={
+              errorMessage ? (
+                <span className="inline-flex items-start gap-2 text-sm">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  {errorMessage}
+                </span>
+              ) : undefined
+            }
+          />
         </div>
 
         <DialogFooter className="border-t px-6 py-4">
@@ -490,9 +495,11 @@ export function RelationCreationDialog({
           <Button
             type="button"
             onClick={() => void handleConfirm()}
-            disabled={!result?.ok || !intent.name.trim() || isSaving}
+            loading={isSaving}
+            loadingLabel={t('erDiagram.relationship.saving')}
+            disabled={!result?.ok || !intent.name.trim()}
           >
-            {isSaving ? t('erDiagram.relationship.saving') : t('erDiagram.relationship.create')}
+            {t('erDiagram.relationship.create')}
           </Button>
         </DialogFooter>
       </DialogContent>

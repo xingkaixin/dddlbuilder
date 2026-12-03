@@ -5,6 +5,7 @@ import type { PersistedState } from '@ddlbuilder/shared-types';
 import { buildSqliteProject } from '@ddlbuilder/ddl-core';
 import { TableSource } from './TableSource';
 import { Button } from '@/components/ui/button';
+import { FieldMessage } from '@/components/ui/field-message';
 import { downloadFile } from '@/utils/mockDataGenerator';
 
 type SqliteExportState = { target: 'sqlite' | 'd1'; tables: PersistedState[] };
@@ -64,9 +65,7 @@ export function SqliteExportTool() {
               <option value="sqlite">SQLite</option>
             </select>
           </label>
-          {target === 'd1' && (
-            <p className="text-xs text-muted-foreground">{t('modelTools.d1Limits')}</p>
-          )}
+          <FieldMessage hint={target === 'd1' ? t('modelTools.d1Limits') : undefined} />
           <TableSource
             value={tables}
             onChange={(next) => dispatch({ type: 'tablesSelected', tables: next })}

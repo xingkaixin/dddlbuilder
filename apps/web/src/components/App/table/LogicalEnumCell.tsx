@@ -165,7 +165,7 @@ export const LogicalEnumCell = memo<LogicalEnumCellProps>(
           onKeyDown={handleContainerKeyDown}
           onDoubleClick={handleDoubleClick}
           className={cn(
-            'group flex h-7 w-full cursor-pointer items-center gap-1 truncate px-1.5 py-1 text-xs outline-none focus:ring-1 focus:ring-primary/30',
+            'group flex h-7 w-full cursor-pointer items-center gap-1 truncate border border-transparent px-2 py-1 text-xs outline-none focus:ring-1 focus:ring-primary/30',
           )}
         >
           <span

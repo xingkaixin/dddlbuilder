@@ -7,10 +7,41 @@ import type {
 import type { ORMTarget } from '@ddlbuilder/ddl-core';
 import type { PartialReviewResult } from '@/utils/parsePartialJson';
 import type { SchemaLintIssue } from '@/utils/schemaLint';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { isOutputTab, type OutputTab } from '@/utils/presetTemplates';
 import { useTranslation } from 'react-i18next';
 import { DdlOutputPanel } from './ddl-output/DdlOutputPanel';
+import { SqlCodeBlockFallback } from './ddl-output/OutputPrimitives';
+
+function OutputPanelFallback({ code }: { code?: string }) {
+  return (
+    <div className="flex flex-col">
+      <div className="flex min-h-8 items-center justify-end gap-1.5 pb-2">
+        <Skeleton className="h-8 w-8 rounded-md" />
+        <Skeleton className="h-8 w-24 rounded-md" />
+      </div>
+      <div
+        className={
+          code !== undefined
+            ? 'relative flex-1 rounded-lg bg-muted py-2.5 pr-3'
+            : 'relative min-h-40 flex-1 rounded-lg bg-muted py-2.5 pr-3'
+        }
+      >
+        {code !== undefined ? (
+          <SqlCodeBlockFallback code={code} />
+        ) : (
+          <div className="space-y-2.5 px-4 py-1">
+            <Skeleton className="h-4 w-3/4" />
+            <Skeleton className="h-4 w-11/12" />
+            <Skeleton className="h-4 w-2/3" />
+            <Skeleton className="h-4 w-4/5" />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 const DclOutputPanel = lazy(() =>
   import('./ddl-output/DclOutputPanel').then((m) => ({ default: m.DclOutputPanel })),
@@ -109,7 +140,9 @@ export const DDLOutput = memo<DDLOutputProps>((props) => {
           />
         </TabsContent>
         <TabsContent value="dcl" className="mt-0">
-          <Suspense fallback={null}>
+          <Suspense
+            fallback={<OutputPanelFallback code={props.generatedDcl || t('ddlOutput.emptyDcl')} />}
+          >
             <DclOutputPanel
               code={props.generatedDcl}
               dbType={props.dbType}
@@ -118,7 +151,7 @@ export const DDLOutput = memo<DDLOutputProps>((props) => {
           </Suspense>
         </TabsContent>
         <TabsContent value="orm" className="mt-0">
-          <Suspense fallback={null}>
+          <Suspense fallback={<OutputPanelFallback />}>
             <OrmOutputPanel
               dbType={props.dbType}
               generateCode={props.generateOrm}
@@ -129,7 +162,7 @@ export const DDLOutput = memo<DDLOutputProps>((props) => {
           </Suspense>
         </TabsContent>
         <TabsContent value="routine" className="mt-0">
-          <Suspense fallback={null}>
+          <Suspense fallback={<OutputPanelFallback />}>
             <RoutineOutputPanel
               dbType={props.dbType}
               tableNameDefault={props.routineTableNameDefault}

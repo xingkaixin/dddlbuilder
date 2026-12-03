@@ -129,89 +129,97 @@ export function DataTableToolbar({
         </Button>
         <div
           id={toolsId}
-          className={cn(
-            'order-2 w-full flex-wrap items-center gap-2 @min-[640px]/editor:order-none @min-[640px]/editor:flex @min-[640px]/editor:w-auto',
-            toolsOpen ? 'flex' : 'hidden',
-          )}
+          data-open={toolsOpen ? 'true' : 'false'}
+          className="lm-collapse order-2 w-full @min-[640px]/editor:visible @min-[640px]/editor:order-none @min-[640px]/editor:w-auto @min-[640px]/editor:grid-rows-[1fr]"
         >
-          {toolbarLeft}
-          <FieldStandardsButton />
-          {(onOpenAISchemaPatch || onGenerateComments || onOpenAIIndexAdvisor) && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="tool">
-                  <WandSparkles className="h-3.5 w-3.5" />
-                  {t('dataTable.aiTools')}
-                  <ChevronDown className="h-3 w-3" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start">
-                {onOpenAISchemaPatch && (
-                  <DropdownMenuItem onClick={onOpenAISchemaPatch}>
-                    {t('dataTable.toolbar.aiPatch')}
-                  </DropdownMenuItem>
-                )}
-                {onGenerateComments && (
-                  <DropdownMenuSub>
-                    <DropdownMenuSubTrigger disabled={isGeneratingComments}>
-                      {t(
-                        isGeneratingComments
-                          ? 'dataTable.toolbar.aiCommentsRunning'
-                          : 'dataTable.toolbar.aiComments',
+          <div className="lm-collapse__inner @min-[640px]/editor:overflow-visible">
+            <div className="flex flex-wrap items-center gap-2">
+              {toolbarLeft}
+              <FieldStandardsButton />
+              {(onOpenAISchemaPatch || onGenerateComments || onOpenAIIndexAdvisor) && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="tool">
+                      <WandSparkles className="h-3.5 w-3.5" />
+                      {t('dataTable.aiTools')}
+                      <ChevronDown className="h-3 w-3" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start">
+                    {onOpenAISchemaPatch && (
+                      <DropdownMenuItem onClick={onOpenAISchemaPatch}>
+                        {t('dataTable.toolbar.aiPatch')}
+                      </DropdownMenuItem>
+                    )}
+                    {onGenerateComments && (
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger disabled={isGeneratingComments}>
+                          {t(
+                            isGeneratingComments
+                              ? 'dataTable.toolbar.aiCommentsRunning'
+                              : 'dataTable.toolbar.aiComments',
+                          )}
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent>
+                          <DropdownMenuItem onClick={() => onGenerateComments('fill_missing')}>
+                            {t('dataTable.toolbar.aiCommentsFillMissing')}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => onGenerateComments('translate', 'zh-CN')}
+                          >
+                            {t('dataTable.toolbar.aiCommentsTranslateZh')}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => onGenerateComments('translate', 'en-US')}
+                          >
+                            {t('dataTable.toolbar.aiCommentsTranslateEn')}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => onGenerateComments('translate', 'ja-JP')}
+                          >
+                            {t('dataTable.toolbar.aiCommentsTranslateJa')}
+                          </DropdownMenuItem>
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
+                    )}
+                    {onOpenAIIndexAdvisor && (
+                      <DropdownMenuItem onClick={onOpenAIIndexAdvisor}>
+                        {t('dataTable.toolbar.aiIndexAdvisor')}
+                      </DropdownMenuItem>
+                    )}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+              {(onOpenStorageEstimator || onOpenMockDataGenerator) && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="tool">
+                      <TableProperties className="h-3.5 w-3.5" />
+                      {t('dataTable.dataTools')}
+                      <ChevronDown className="h-3 w-3" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start">
+                    <DropdownMenuGroup fluidHover>
+                      {onOpenStorageEstimator && (
+                        <DropdownMenuItem onClick={onOpenStorageEstimator}>
+                          <HardDrive className="h-4 w-4" />
+                          {t('dataTable.toolbar.storageEstimator')}
+                        </DropdownMenuItem>
                       )}
-                    </DropdownMenuSubTrigger>
-                    <DropdownMenuSubContent>
-                      <DropdownMenuItem onClick={() => onGenerateComments('fill_missing')}>
-                        {t('dataTable.toolbar.aiCommentsFillMissing')}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => onGenerateComments('translate', 'zh-CN')}>
-                        {t('dataTable.toolbar.aiCommentsTranslateZh')}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => onGenerateComments('translate', 'en-US')}>
-                        {t('dataTable.toolbar.aiCommentsTranslateEn')}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => onGenerateComments('translate', 'ja-JP')}>
-                        {t('dataTable.toolbar.aiCommentsTranslateJa')}
-                      </DropdownMenuItem>
-                    </DropdownMenuSubContent>
-                  </DropdownMenuSub>
-                )}
-                {onOpenAIIndexAdvisor && (
-                  <DropdownMenuItem onClick={onOpenAIIndexAdvisor}>
-                    {t('dataTable.toolbar.aiIndexAdvisor')}
-                  </DropdownMenuItem>
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
-          {(onOpenStorageEstimator || onOpenMockDataGenerator) && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="tool">
-                  <TableProperties className="h-3.5 w-3.5" />
-                  {t('dataTable.dataTools')}
-                  <ChevronDown className="h-3 w-3" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start">
-                <DropdownMenuGroup fluidHover>
-                  {onOpenStorageEstimator && (
-                    <DropdownMenuItem onClick={onOpenStorageEstimator}>
-                      <HardDrive className="h-4 w-4" />
-                      {t('dataTable.toolbar.storageEstimator')}
-                    </DropdownMenuItem>
-                  )}
-                  {onOpenMockDataGenerator && (
-                    <DropdownMenuItem onClick={onOpenMockDataGenerator}>
-                      <TableProperties className="h-4 w-4" />
-                      {t('dataTable.toolbar.mockData')}
-                    </DropdownMenuItem>
-                  )}
-                </DropdownMenuGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
-          <FieldColumnsMenu />
+                      {onOpenMockDataGenerator && (
+                        <DropdownMenuItem onClick={onOpenMockDataGenerator}>
+                          <TableProperties className="h-4 w-4" />
+                          {t('dataTable.toolbar.mockData')}
+                        </DropdownMenuItem>
+                      )}
+                    </DropdownMenuGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+              <FieldColumnsMenu />
+            </div>
+          </div>
         </div>
 
         <div className="contents @min-[640px]/editor:flex @min-[640px]/editor:flex-wrap @min-[640px]/editor:items-center @min-[640px]/editor:gap-2">

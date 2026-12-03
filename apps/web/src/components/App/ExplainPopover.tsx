@@ -10,6 +10,18 @@ import { useAuthIdentity } from '@/auth/AuthSessionProvider';
 
 const ReactMarkdown = lazy(() => import('react-markdown'));
 
+function ExplainLoadingSkeleton() {
+  return (
+    <div className="space-y-3 py-2">
+      <Skeleton className="h-4 w-[90%]" />
+      <Skeleton className="h-4 w-[85%]" />
+      <Skeleton className="h-4 w-[70%]" />
+      <Skeleton className="h-4 w-[80%]" />
+      <Skeleton className="h-4 w-[40%]" />
+    </div>
+  );
+}
+
 interface ExplainPopoverProps {
   children: React.ReactNode;
   containerRef: React.RefObject<HTMLDivElement | null>;
@@ -195,20 +207,14 @@ export function ExplainPopover({ children, containerRef }: ExplainPopoverProps) 
 
               <div className="max-h-[min(500px,60vh)] overflow-y-auto p-4 text-sm leading-relaxed prose prose-sm prose-slate dark:prose-invert">
                 {isLoading ? (
-                  <div className="space-y-3 py-2">
-                    <Skeleton className="h-4 w-[90%]" />
-                    <Skeleton className="h-4 w-[85%]" />
-                    <Skeleton className="h-4 w-[70%]" />
-                    <Skeleton className="h-4 w-[80%]" />
-                    <Skeleton className="h-4 w-[40%]" />
-                  </div>
+                  <ExplainLoadingSkeleton />
                 ) : error ? (
                   <div className="text-red-500 bg-red-50/50 p-3 rounded-lg border border-red-100 text-xs font-medium">
                     {error}
                   </div>
                 ) : (
                   <div className="text-foreground/90 markdown-content">
-                    <Suspense fallback={<Skeleton className="h-4 w-full" />}>
+                    <Suspense fallback={<ExplainLoadingSkeleton />}>
                       <ReactMarkdown>{explanation || ''}</ReactMarkdown>
                     </Suspense>
                   </div>

@@ -1,4 +1,5 @@
 import { useId, useReducer } from 'react';
+import { FieldMessage } from '@/components/ui/field-message';
 import { useTranslation } from 'react-i18next';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -72,14 +73,10 @@ export function SqlSnapshotInput({
           }
         }}
       />
-      <p className="text-xs text-muted-foreground">
+      <p className="text-xs tabular-nums text-muted-foreground">
         {t('schemaTools.characters', { count: value.length, limit })}
       </p>
-      {error && (
-        <p role="alert" className="text-sm text-destructive">
-          {error}
-        </p>
-      )}
+      <FieldMessage error={error} />
     </div>
   );
 }

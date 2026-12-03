@@ -145,13 +145,15 @@ export function SchemaCompareTool() {
       </p>
       <div className="flex flex-wrap gap-2">
         <Button
-          disabled={busy || (!beforeSql.trim() && !afterSql.trim())}
+          loading={busy}
+          loadingLabel={t('schemaTools.loading')}
+          disabled={!beforeSql.trim() && !afterSql.trim()}
           onClick={() => {
             dispatch({ type: 'compareStarted' });
             compare.mutate({ beforeSql, afterSql, dbType });
           }}
         >
-          {t(busy ? 'schemaTools.loading' : 'schemaTools.compare.run')}
+          {t('schemaTools.compare.run')}
         </Button>
         <Button
           variant="outline"
@@ -222,7 +224,7 @@ export function SchemaCompareTool() {
             {(['added', 'removed', 'modified', 'unchanged'] as const).map((status) => (
               <span key={status} className="text-sm">
                 {t(`schemaTools.compare.${status}`)}{' '}
-                <strong>
+                <strong className="tabular-nums">
                   {comparison.tables.filter((table) => table.status === status).length}
                 </strong>
               </span>

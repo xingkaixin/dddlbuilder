@@ -244,7 +244,7 @@ export const EditableCell = memo<EditableCellProps>(
         onDoubleClick={handleDoubleClick}
         onKeyDown={handleCellKeyDown}
         className={cn(
-          'flex h-7 w-full cursor-text items-center truncate px-2 py-1 text-[13px] outline-none focus:ring-1 focus:ring-primary/30',
+          'flex h-7 w-full cursor-text items-center truncate border border-transparent px-2 py-1 text-[13px] outline-none focus:ring-1 focus:ring-primary/30',
           disabled && 'cursor-not-allowed text-muted-foreground opacity-60',
           !value && 'text-muted-foreground/50',
           className,

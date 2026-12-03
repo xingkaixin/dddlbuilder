@@ -51,7 +51,7 @@ interface DataTableProps {
 }
 
 const COLUMN_WIDTHS = {
-  order: 56,
+  order: 84,
   fieldName: 120,
   fieldComment: 120,
   fieldType: 128,
@@ -236,10 +236,10 @@ const SortableDataRow = memo<SortableDataRowProps>(function SortableDataRow({
               }}
             >
               {isOrderColumn ? (
-                <div className="flex items-center justify-center gap-1.5">
+                <div className="flex items-center gap-1">
                   <button
                     type="button"
-                    className="inline-flex h-5 w-5 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                     aria-label={dragFieldLabel}
                     {...attributes}
                     {...listeners}

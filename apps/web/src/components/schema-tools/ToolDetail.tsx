@@ -1,9 +1,30 @@
 import { lazy, Suspense, type ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MainWorkspaceSkeleton } from '@/components/App/MainWorkspaceSkeleton';
+import { Skeleton } from '@/components/ui/skeleton';
 import type { PageToolId } from './toolCatalog';
 import { ToolLayout } from './ToolLayout';
 import './schema-tools.css';
+
+function ToolDetailSkeleton() {
+  return (
+    <div className="space-y-6 p-6" aria-busy="true">
+      <div className="space-y-2 border-b pb-4">
+        <Skeleton className="h-7 w-48" />
+        <Skeleton className="h-4 w-96 max-w-full" />
+      </div>
+      <div className="grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
+        <div className="space-y-3">
+          <Skeleton className="h-9 w-full" />
+          <Skeleton className="h-24 w-full" />
+        </div>
+        <div className="space-y-3">
+          <Skeleton className="h-10 w-64 max-w-full" />
+          <Skeleton className="h-64 w-full" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const PublishPanel = lazy(() =>
   import('@/components/publications/PublishPanel').then((m) => ({ default: m.PublishPanel })),
@@ -70,7 +91,7 @@ export function ToolDetail({ toolId }: { toolId: PageToolId }) {
 
   return (
     <div className="schema-tools schema-tools-content min-w-0">
-      <Suspense fallback={<MainWorkspaceSkeleton />}>
+      <Suspense fallback={<ToolDetailSkeleton />}>
         <Tool />
       </Suspense>
     </div>

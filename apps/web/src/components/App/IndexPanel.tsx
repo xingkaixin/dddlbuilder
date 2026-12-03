@@ -473,7 +473,7 @@ export const IndexPanel = memo<IndexPanelProps>(
               )}
             </div>
             {indexes.length > 0 && (
-              <div className="mt-4 text-center text-xs text-muted-foreground">
+              <div className="mt-4 text-center text-xs tabular-nums text-muted-foreground">
                 {t('indexPanel.total', { count: indexes.length })}
               </div>
             )}
@@ -482,7 +482,7 @@ export const IndexPanel = memo<IndexPanelProps>(
           <div className="p-3">
             {detailIndex ? (
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex min-h-7 items-center justify-between gap-3">
                   <h4 className="text-sm font-semibold">
                     {visibleMode === 'edit'
                       ? t('indexPanel.editTitle')
@@ -639,7 +639,7 @@ export const IndexPanel = memo<IndexPanelProps>(
                               <span>{field.name}</span>
                               <button
                                 type="button"
-                                className="rounded border bg-background px-1 py-0.5 text-[10px] font-medium text-muted-foreground hover:text-foreground"
+                                className="min-w-[4.6ch] rounded border bg-background px-1 py-0.5 text-center font-mono text-[10px] font-medium text-muted-foreground hover:text-foreground"
                                 onClick={() =>
                                   dispatch({ type: 'fieldDirectionToggled', fieldIndex: index })
                                 }

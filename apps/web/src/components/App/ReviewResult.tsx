@@ -74,9 +74,15 @@ function ScoreDisplay({ score, isStreaming }: { score: number; isStreaming?: boo
   return (
     <div className={`flex items-center gap-2 rounded-lg px-4 py-2 ${getScoreBgColor(score)}`}>
       <Star className={`h-5 w-5 ${getScoreColor(score)}`} fill="currentColor" />
-      <span className={`text-2xl font-bold ${getScoreColor(score)}`}>{score}</span>
-      <span className="text-sm text-muted-foreground">/10</span>
-      {isStreaming && <Loader2 className="h-3 w-3 animate-spin text-muted-foreground ml-1" />}
+      <span
+        className={`min-w-[2ch] text-right text-2xl font-bold tabular-nums ${getScoreColor(score)}`}
+      >
+        {score}
+      </span>
+      <span className="text-sm tabular-nums text-muted-foreground">/10</span>
+      <span className="ml-1 inline-flex h-3 w-3 shrink-0 items-center justify-center">
+        {isStreaming && <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />}
+      </span>
     </div>
   );
 }
@@ -85,8 +91,9 @@ function ScoreSkeleton() {
   return (
     <div className="flex items-center gap-2 rounded-lg px-4 py-2 bg-muted/40">
       <div className="h-5 w-5 rounded-full bg-muted/70 animate-pulse" />
-      <div className="h-6 w-8 rounded bg-muted/70 animate-pulse" />
+      <div className="h-8 w-8 rounded bg-muted/70 animate-pulse" />
       <div className="h-4 w-8 rounded bg-muted/70 animate-pulse" />
+      <div className="ml-1 h-3 w-3 shrink-0" />
     </div>
   );
 }

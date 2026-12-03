@@ -12,16 +12,18 @@ export const OrderCell = memo<OrderCellProps>(({ order, warnings, className }) =
   const tooltipText = warnings.join('，');
 
   return (
-    <div className={cn('flex h-7 w-full items-center justify-center gap-1', className)}>
-      <span className="text-xs text-muted-foreground">{order}</span>
-      {hasWarnings && (
-        <span
-          className="flex h-4 w-4 items-center justify-center rounded-full bg-amber-500/20 text-xs font-bold text-amber-600 dark:text-amber-400"
-          title={tooltipText}
-        >
-          !
-        </span>
-      )}
+    <div className={cn('grid h-7 w-full grid-cols-[1fr_1rem] items-center gap-0.5', className)}>
+      <span className="text-right text-xs tabular-nums text-muted-foreground">{order}</span>
+      <span className="flex h-4 w-4 items-center justify-center">
+        {hasWarnings && (
+          <span
+            className="flex h-4 w-4 items-center justify-center rounded-full bg-amber-500/20 text-xs font-bold text-amber-600 dark:text-amber-400"
+            title={tooltipText}
+          >
+            !
+          </span>
+        )}
+      </span>
     </div>
   );
 });

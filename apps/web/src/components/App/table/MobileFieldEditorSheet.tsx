@@ -376,15 +376,23 @@ export const MobileFieldEditorSheet = memo<MobileFieldEditorSheetProps>(
                   </div>
 
                   <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom,0px))]">
-                    {warnings.length > 0 && (
-                      <div
-                        role="status"
-                        className="flex items-start gap-2 rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200"
-                      >
-                        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                        <span>{warnings.join(' · ')}</span>
+                    <div
+                      className="lm-collapse"
+                      data-open={warnings.length > 0 ? 'true' : 'false'}
+                      aria-hidden={warnings.length === 0}
+                    >
+                      <div className="lm-collapse__inner">
+                        {warnings.length > 0 && (
+                          <div
+                            role="status"
+                            className="flex items-start gap-2 rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200"
+                          >
+                            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                            <span>{warnings.join(' · ')}</span>
+                          </div>
+                        )}
                       </div>
-                    )}
+                    </div>
 
                     <div className="space-y-1.5">
                       <Label htmlFor={nameId} className="text-xs font-medium text-muted-foreground">
@@ -438,7 +446,7 @@ export const MobileFieldEditorSheet = memo<MobileFieldEditorSheetProps>(
                     </div>
 
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-h-7 items-center justify-between gap-2">
                         <Label
                           htmlFor={typeId}
                           className="text-xs font-medium text-muted-foreground"

@@ -26,6 +26,7 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { FieldMessage } from '@/components/ui/field-message';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
@@ -452,13 +453,16 @@ export const EnumSetEditor = memo<EnumSetEditorProps>(
               {t('enumEditor.addValue')}
             </Button>
           </div>
-          {addError && (
-            <p className="-mt-1 text-xs text-destructive">
-              {addError === 'emptyValue'
-                ? t('enumEditor.emptyValue')
-                : t('enumEditor.duplicateValue')}
-            </p>
-          )}
+          <FieldMessage
+            className="-mt-1"
+            error={
+              addError
+                ? addError === 'emptyValue'
+                  ? t('enumEditor.emptyValue')
+                  : t('enumEditor.duplicateValue')
+                : undefined
+            }
+          />
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
