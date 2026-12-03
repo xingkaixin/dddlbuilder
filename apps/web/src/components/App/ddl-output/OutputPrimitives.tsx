@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useReducer, type CSSProperties } from 'react';
+import { lazy, Suspense, useCallback, useReducer } from 'react';
 import type { DatabaseType } from '@ddlbuilder/shared-types';
 import { Check, Copy, Download, IconSwap } from '@/components/icons';
 import { Button } from '@/components/ui/button';
@@ -13,13 +13,33 @@ const SqlCodeBlock = lazy(() =>
   import('../SqlCodeBlock').then((m) => ({ default: m.SqlCodeBlock })),
 );
 
-const CODE_FALLBACK_STYLE: CSSProperties = {
-  fontFamily: '"Roboto Mono", monospace',
-  fontSize: '0.775rem',
-  whiteSpace: 'pre-wrap',
-  background: 'transparent',
-  margin: 0,
-};
+export function SqlCodeBlockFallback({ code }: { code: string }) {
+  const lines = code.split('\n');
+  const digits = String(lines.length).length;
+
+  return (
+    <pre className="[overflow-wrap:anywhere] m-0 font-mono text-[13px] leading-[22px] text-muted-foreground whitespace-pre-wrap sm:overflow-auto sm:[overflow-wrap:normal]">
+      <code style={{ fontFamily: 'inherit' }}>
+        {lines.map((line, lineIndex) => (
+          <span
+            key={lineIndex}
+            className="relative block min-h-[1lh]"
+            style={{ paddingLeft: `${digits + 2.25}ch` }}
+          >
+            <span
+              aria-hidden="true"
+              data-line={lineIndex + 1}
+              className="pointer-events-none absolute left-0 select-none pr-[1em] text-right opacity-50 before:content-[attr(data-line)]"
+              style={{ width: `${digits + 1.25}ch` }}
+            />
+            {line}
+            {lineIndex < lines.length - 1 ? '\n' : null}
+          </span>
+        ))}
+      </code>
+    </pre>
+  );
+}
 
 export function OutputCode({
   code,
@@ -33,9 +53,9 @@ export function OutputCode({
   return (
     <div
       data-testid="ddl-output"
-      className="relative flex-1 rounded-lg bg-muted py-2.5 pr-3 sm:overflow-auto"
+      className="lm-scroll-gutter relative flex-1 rounded-lg bg-muted py-2.5 pr-3 sm:overflow-auto"
     >
-      <Suspense fallback={<pre style={CODE_FALLBACK_STYLE}>{code}</pre>}>
+      <Suspense fallback={<SqlCodeBlockFallback code={code} />}>
         <SqlCodeBlock code={code} activeLine={activeLine} language={language} />
       </Suspense>
     </div>
@@ -132,7 +152,17 @@ export function CopyOutputButton({
           <IconSwap state={copied}>
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           </IconSwap>
-          {copied ? t('ddlOutput.copied') : label}
+          <span className="inline-grid items-center justify-items-center">
+            <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+              {label}
+            </span>
+            <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+              {t('ddlOutput.copied')}
+            </span>
+            <span className="col-start-1 row-start-1">
+              {copied ? t('ddlOutput.copied') : label}
+            </span>
+          </span>
         </Button>
       </TooltipTrigger>
       <TooltipContent>

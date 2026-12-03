@@ -39,6 +39,58 @@
   );
 }
 
+@utility lm-scroll-gutter {
+  scrollbar-gutter: stable;
+}
+
+@font-face {
+  font-family: 'MiSans Fallback';
+  src: local('PingFang SC'), local('Hiragino Sans'), local('Segoe UI'), local('Arial');
+  size-adjust: 100%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Xiaolai Fallback';
+  src: local('Kaiti SC'), local('STKaiti'), local('PingFang SC');
+  size-adjust: 98%;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@layer components {
+  .lm-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 200ms var(--resize-ease),
+      visibility 0s linear 200ms;
+  }
+
+  .lm-collapse[data-open='true'] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 200ms var(--resize-ease),
+      visibility 0s;
+  }
+
+  .lm-collapse__inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lm-collapse {
+    transition: none !important;
+  }
+}
+
 :root {
   --resize-dur: 300ms;
   --resize-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -188,6 +240,7 @@
   html {
     background-color: var(--paper);
     color-scheme: light;
+    scrollbar-gutter: stable;
     -webkit-tap-highlight-color: transparent;
   }
 

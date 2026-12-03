@@ -26,9 +26,10 @@
   --overlay: #1c284033;
   --shadow-overlay: 0 3px 12px #1c284033;
 
-  --font-hand: 'Xiaolai SC', 'Kaiti SC', STKaiti, cursive;
+  --font-hand: 'Xiaolai SC', 'Xiaolai Fallback', 'Kaiti SC', STKaiti, cursive;
   --font-text:
-    'MiSans VF', 'PingFang SC', 'Hiragino Sans', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    'MiSans VF', 'MiSans Fallback', 'PingFang SC', 'Hiragino Sans', 'Segoe UI', 'Helvetica Neue',
+    Arial, sans-serif;
   --font-mono:
     'Roboto Mono', 'MiSans VF', 'PingFang SC', 'Hiragino Sans', Menlo, Consolas, monospace;
 

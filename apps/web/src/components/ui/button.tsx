@@ -1,6 +1,7 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { cva, type VariantProps } from 'class-variance-authority';
 
+import { Loader2 } from '@/components/icons';
 import { Ink } from '@/components/ui/sketch';
 import { cn } from '@/lib/utils';
 
@@ -34,19 +35,55 @@ const buttonVariants = cva(
   },
 );
 
-export type ButtonProps = ButtonPrimitive.Props & VariantProps<typeof buttonVariants>;
+export type ButtonProps = ButtonPrimitive.Props &
+  VariantProps<typeof buttonVariants> & {
+    loading?: boolean;
+    loadingLabel?: string;
+  };
 
-function Button({ className, variant = 'default', size, children, ...props }: ButtonProps) {
+function Button({
+  className,
+  variant = 'default',
+  size,
+  loading,
+  loadingLabel,
+  disabled,
+  children,
+  ...props
+}: ButtonProps) {
   const drawn = variant !== 'ghost' && variant !== 'link';
+  const hasLoadingSlot = loading !== undefined;
 
   return (
     <ButtonPrimitive
       data-slot="button"
+      aria-busy={loading || undefined}
+      disabled={disabled || loading}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
     >
       {drawn && <Ink wash />}
-      {children}
+      {hasLoadingSlot ? (
+        <span className="inline-grid place-items-center">
+          <span
+            aria-hidden={loading || undefined}
+            className={cn(
+              'col-start-1 row-start-1 inline-flex items-center justify-center gap-2',
+              loading && 'invisible',
+            )}
+          >
+            {children}
+          </span>
+          {loading ? (
+            <span className="col-start-1 row-start-1 inline-flex items-center justify-center">
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              {loadingLabel ? <span className="sr-only">{loadingLabel}</span> : null}
+            </span>
+          ) : null}
+        </span>
+      ) : (
+        children
+      )}
     </ButtonPrimitive>
   );
 }
