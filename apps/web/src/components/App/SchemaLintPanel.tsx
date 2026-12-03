@@ -45,7 +45,7 @@ export const SchemaLintPanel = memo<SchemaLintPanelProps>(({ issues }) => {
           <ShieldCheck className="h-4 w-4 text-primary" />
           <span>{t('schemaLint.title')}</span>
         </div>
-        <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+        <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">
           {issues.length === 0
             ? t('schemaLint.pass')
             : t('schemaLint.issueCount', { count: issues.length })}

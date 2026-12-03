@@ -121,132 +121,95 @@ export const TableConfig = memo<TableConfigProps>(
           </Button>
           <div
             id={detailsId}
-            className={cn(
-              'max-h-[50dvh] flex-wrap items-center justify-between gap-x-3 gap-y-2 overflow-y-auto @min-[640px]/editor:flex @min-[640px]/editor:max-h-none @min-[640px]/editor:overflow-visible',
-              detailsOpen ? 'flex pt-2 @min-[640px]/editor:pt-0' : 'hidden',
-            )}
+            data-open={detailsOpen ? 'true' : 'false'}
+            className="lm-collapse @min-[640px]/editor:visible @min-[640px]/editor:grid-rows-[1fr]"
           >
-            <div className="flex min-w-0 flex-1 basis-72 items-baseline gap-3">
-              <div className="flex min-w-0 items-center gap-1">
-                {schemaName && (
-                  <span
-                    className="max-w-32 truncate text-sm text-muted-foreground"
-                    title={schemaName}
-                  >
-                    {schemaName} /
-                  </span>
+            <div className="lm-collapse__inner @min-[640px]/editor:overflow-visible">
+              <div
+                className={cn(
+                  'flex max-h-[50dvh] flex-wrap items-center justify-between gap-x-3 gap-y-2 overflow-y-auto pt-2 @min-[640px]/editor:max-h-none @min-[640px]/editor:overflow-visible @min-[640px]/editor:pt-0',
                 )}
-                <Input
-                  id="table-name"
-                  aria-label={t(
-                    objectType === 'view' ? 'tableConfig.viewName' : 'tableConfig.tableName',
+              >
+                <div className="flex min-w-0 flex-1 basis-72 items-baseline gap-3">
+                  <div className="flex min-w-0 items-center gap-1">
+                    {schemaName && (
+                      <span
+                        className="max-w-32 truncate text-sm text-muted-foreground"
+                        title={schemaName}
+                      >
+                        {schemaName} /
+                      </span>
+                    )}
+                    <Input
+                      id="table-name"
+                      aria-label={t(
+                        objectType === 'view' ? 'tableConfig.viewName' : 'tableConfig.tableName',
+                      )}
+                      placeholder={t(
+                        objectType === 'view'
+                          ? 'tableConfig.viewNamePlaceholder'
+                          : 'tableConfig.tableNamePlaceholder',
+                      )}
+                      value={tableName}
+                      onChange={(event) => onTableNameChange(event.target.value)}
+                      className="h-8 min-w-[14ch] w-[min(24ch,100%)] border-0 bg-transparent px-1 font-mono text-xl shadow-none hover:border-input focus:border-input"
+                    />
+                  </div>
+                  <Input
+                    id="table-comment"
+                    aria-label={t(
+                      objectType === 'view'
+                        ? 'tableConfig.viewComment'
+                        : 'tableConfig.tableComment',
+                    )}
+                    placeholder={t('tableConfig.tableCommentPlaceholder')}
+                    value={tableComment}
+                    onChange={(event) => onTableCommentChange(event.target.value)}
+                    className="h-7 min-w-0 flex-1 border-0 bg-transparent px-1 text-sm text-muted-foreground shadow-none hover:border-input focus:border-input"
+                  />
+                  {(workspaceLabel || loadedTableName) && (
+                    <span className="sr-only">{workspaceLabel || loadedTableName}</span>
                   )}
-                  placeholder={t(
-                    objectType === 'view'
-                      ? 'tableConfig.viewNamePlaceholder'
-                      : 'tableConfig.tableNamePlaceholder',
-                  )}
-                  value={tableName}
-                  onChange={(event) => onTableNameChange(event.target.value)}
-                  className="h-8 min-w-[14ch] w-[min(24ch,100%)] border-0 bg-transparent px-1 font-mono text-xl shadow-none hover:border-input focus:border-input"
-                />
-              </div>
-              <Input
-                id="table-comment"
-                aria-label={t(
-                  objectType === 'view' ? 'tableConfig.viewComment' : 'tableConfig.tableComment',
-                )}
-                placeholder={t('tableConfig.tableCommentPlaceholder')}
-                value={tableComment}
-                onChange={(event) => onTableCommentChange(event.target.value)}
-                className="h-7 min-w-0 flex-1 border-0 bg-transparent px-1 text-sm text-muted-foreground shadow-none hover:border-input focus:border-input"
-              />
-              {(workspaceLabel || loadedTableName) && (
-                <span className="sr-only">{workspaceLabel || loadedTableName}</span>
-              )}
-            </div>
-            <div className="flex flex-wrap items-center gap-1" data-testid="table-config-actions">
-              <div className="mr-2 w-36">
-                <SearchableSelect
-                  value={dbType}
-                  onValueChange={(value) => {
-                    const option = DATABASE_OPTIONS.find((candidate) => candidate.value === value);
-
-                    if (option) onDbTypeChange(option.value);
-                  }}
-                  options={DATABASE_OPTIONS.map((opt) => ({
-                    value: opt.value,
-                    label: opt.label,
-                  }))}
-                  id="db-type-select"
-                  data-testid="db-type-selector"
-                  aria-label={t('tableConfig.dbType')}
-                  triggerClassName="h-10 rounded-md px-3 text-sm"
-                  emptyMessage={t('searchableSelect.empty')}
-                  renderTrigger={() => {
-                    if (!selectedDbOption) return t('tableConfig.dbTypePlaceholder');
-                    const Icon = selectedDbOption.icon;
-
-                    return (
-                      <div className="flex min-w-0 items-center gap-1.5">
-                        <Icon className="h-3.5 w-3.5 shrink-0 text-primary" />
-                        <span className="truncate font-medium">{selectedDbOption.label}</span>
-                      </div>
-                    );
-                  }}
-                  renderItem={(option) => {
-                    const dbOption = DATABASE_OPTIONS.find((opt) => opt.value === option.value);
-
-                    if (!dbOption) return <span>{option.label}</span>;
-                    const Icon = dbOption.icon;
-
-                    return (
-                      <div className="flex items-center gap-2">
-                        <Icon className="h-4 w-4 text-primary" />
-                        <span className="font-medium">{option.label}</span>
-                      </div>
-                    );
-                  }}
-                />
-              </div>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button variant="ghost" size="tool">
-                    <SlidersHorizontal className="h-4 w-4" />
-                    {t('tableConfig.properties')}
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent align="end" className="w-80 max-w-[calc(100vw-2rem)] space-y-4">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="object-type-select">{t('tableConfig.objectType')}</Label>
+                </div>
+                <div
+                  className="flex flex-wrap items-center gap-1"
+                  data-testid="table-config-actions"
+                >
+                  <div className="mr-2 w-36">
                     <SearchableSelect
-                      value={objectType}
+                      value={dbType}
                       onValueChange={(value) => {
-                        if (value === 'table' || value === 'view') onObjectTypeChange(value);
+                        const option = DATABASE_OPTIONS.find(
+                          (candidate) => candidate.value === value,
+                        );
+
+                        if (option) onDbTypeChange(option.value);
                       }}
-                      options={[
-                        { value: 'table', label: t('tableConfig.objectTable') },
-                        { value: 'view', label: t('tableConfig.objectView') },
-                      ]}
-                      id="object-type-select"
+                      options={DATABASE_OPTIONS.map((opt) => ({
+                        value: opt.value,
+                        label: opt.label,
+                      }))}
+                      id="db-type-select"
+                      data-testid="db-type-selector"
+                      aria-label={t('tableConfig.dbType')}
+                      triggerClassName="h-10 rounded-md px-3 text-sm"
                       emptyMessage={t('searchableSelect.empty')}
-                      triggerClassName="h-8 text-sm"
                       renderTrigger={() => {
-                        const Icon = objectType === 'view' ? ViewTable : Table;
+                        if (!selectedDbOption) return t('tableConfig.dbTypePlaceholder');
+                        const Icon = selectedDbOption.icon;
 
                         return (
-                          <div className="flex items-center gap-2">
-                            <Icon className="h-4 w-4 text-primary" />
-                            <span className="font-medium">
-                              {objectType === 'view'
-                                ? t('tableConfig.objectView')
-                                : t('tableConfig.objectTable')}
-                            </span>
+                          <div className="flex min-w-0 items-center gap-1.5">
+                            <Icon className="h-3.5 w-3.5 shrink-0 text-primary" />
+                            <span className="truncate font-medium">{selectedDbOption.label}</span>
                           </div>
                         );
                       }}
                       renderItem={(option) => {
-                        const Icon = option.value === 'view' ? ViewTable : Table;
+                        const dbOption = DATABASE_OPTIONS.find((opt) => opt.value === option.value);
+
+                        if (!dbOption) return <span>{option.label}</span>;
+                        const Icon = dbOption.icon;
 
                         return (
                           <div className="flex items-center gap-2">
@@ -257,78 +220,130 @@ export const TableConfig = memo<TableConfigProps>(
                       }}
                     />
                   </div>
-                  <div className="space-y-1.5">
-                    <Label htmlFor="schema-name">{t('tableConfig.schemaName')}</Label>
-                    <Input
-                      id="schema-name"
-                      placeholder={t('tableConfig.schemaNamePlaceholder')}
-                      value={schemaName}
-                      onChange={(event) => onSchemaNameChange(event.target.value)}
-                    />
-                  </div>
-                </PopoverContent>
-              </Popover>
-              {showHistoryButton && onViewHistory && (
-                <Button variant="ghost" size="tool" onClick={onViewHistory}>
-                  <History className="h-4 w-4" />
-                  {t('savedTables.history')}
-                </Button>
-              )}
-              {onShare && (
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="tool"
-                      onClick={onShare}
-                      disabled={isSharing}
-                      aria-busy={isSharing}
-                      aria-label={t(isSharing ? 'header.generatingShareLink' : 'header.shareLink')}
-                    >
-                      <IconSwap state={isSharing}>
-                        {isSharing ? (
-                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                        ) : (
-                          <Share2 className="h-4 w-4" aria-hidden />
-                        )}
-                      </IconSwap>
-                      {t('tableConfig.share')}
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button variant="ghost" size="tool">
+                        <SlidersHorizontal className="h-4 w-4" />
+                        {t('tableConfig.properties')}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent align="end" className="w-80 max-w-[calc(100vw-2rem)] space-y-4">
+                      <div className="space-y-1.5">
+                        <Label htmlFor="object-type-select">{t('tableConfig.objectType')}</Label>
+                        <SearchableSelect
+                          value={objectType}
+                          onValueChange={(value) => {
+                            if (value === 'table' || value === 'view') onObjectTypeChange(value);
+                          }}
+                          options={[
+                            { value: 'table', label: t('tableConfig.objectTable') },
+                            { value: 'view', label: t('tableConfig.objectView') },
+                          ]}
+                          id="object-type-select"
+                          emptyMessage={t('searchableSelect.empty')}
+                          triggerClassName="h-8 text-sm"
+                          renderTrigger={() => {
+                            const Icon = objectType === 'view' ? ViewTable : Table;
+
+                            return (
+                              <div className="flex items-center gap-2">
+                                <Icon className="h-4 w-4 text-primary" />
+                                <span className="font-medium">
+                                  {objectType === 'view'
+                                    ? t('tableConfig.objectView')
+                                    : t('tableConfig.objectTable')}
+                                </span>
+                              </div>
+                            );
+                          }}
+                          renderItem={(option) => {
+                            const Icon = option.value === 'view' ? ViewTable : Table;
+
+                            return (
+                              <div className="flex items-center gap-2">
+                                <Icon className="h-4 w-4 text-primary" />
+                                <span className="font-medium">{option.label}</span>
+                              </div>
+                            );
+                          }}
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label htmlFor="schema-name">{t('tableConfig.schemaName')}</Label>
+                        <Input
+                          id="schema-name"
+                          placeholder={t('tableConfig.schemaNamePlaceholder')}
+                          value={schemaName}
+                          onChange={(event) => onSchemaNameChange(event.target.value)}
+                        />
+                      </div>
+                    </PopoverContent>
+                  </Popover>
+                  {showHistoryButton && onViewHistory && (
+                    <Button variant="ghost" size="tool" onClick={onViewHistory}>
+                      <History className="h-4 w-4" />
+                      {t('savedTables.history')}
                     </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>
-                      {t(isSharing ? 'header.generatingShareLink' : 'header.generateShareLink')}
-                    </p>
-                  </TooltipContent>
-                </Tooltip>
-              )}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="tool" aria-label={t('tableConfig.more')}>
-                    <MoreHorizontal className="h-4 w-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuGroup fluidHover>
-                    {onOpenErDiagram && (
-                      <DropdownMenuItem onClick={onOpenErDiagram}>
-                        <Waypoints className="h-4 w-4" />
-                        {t('tableConfig.erDiagram')}
+                  )}
+                  {onShare && (
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="tool"
+                          onClick={onShare}
+                          disabled={isSharing}
+                          aria-busy={isSharing}
+                          aria-label={t(
+                            isSharing ? 'header.generatingShareLink' : 'header.shareLink',
+                          )}
+                        >
+                          <IconSwap state={isSharing}>
+                            {isSharing ? (
+                              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+                            ) : (
+                              <Share2 className="h-4 w-4" aria-hidden />
+                            )}
+                          </IconSwap>
+                          {t('tableConfig.share')}
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>
+                          {t(isSharing ? 'header.generatingShareLink' : 'header.generateShareLink')}
+                        </p>
+                      </TooltipContent>
+                    </Tooltip>
+                  )}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="tool" aria-label={t('tableConfig.more')}>
+                        <MoreHorizontal className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuGroup fluidHover>
+                        {onOpenErDiagram && (
+                          <DropdownMenuItem onClick={onOpenErDiagram}>
+                            <Waypoints className="h-4 w-4" />
+                            {t('tableConfig.erDiagram')}
+                          </DropdownMenuItem>
+                        )}
+                        {showDiffButton && onViewDiff && (
+                          <DropdownMenuItem onClick={onViewDiff}>
+                            <GitCompare className="h-4 w-4" />
+                            {t('tableConfig.viewDiff')}
+                          </DropdownMenuItem>
+                        )}
+                      </DropdownMenuGroup>
+                      <DropdownMenuItem onClick={onClearAll} className="text-destructive">
+                        <Trash2 className="h-4 w-4" />
+                        {t('tableConfig.clearAll')}
                       </DropdownMenuItem>
-                    )}
-                    {showDiffButton && onViewDiff && (
-                      <DropdownMenuItem onClick={onViewDiff}>
-                        <GitCompare className="h-4 w-4" />
-                        {t('tableConfig.viewDiff')}
-                      </DropdownMenuItem>
-                    )}
-                  </DropdownMenuGroup>
-                  <DropdownMenuItem onClick={onClearAll} className="text-destructive">
-                    <Trash2 className="h-4 w-4" />
-                    {t('tableConfig.clearAll')}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+              </div>
             </div>
           </div>
         </div>

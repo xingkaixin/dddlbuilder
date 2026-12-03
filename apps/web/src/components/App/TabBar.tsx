@@ -61,21 +61,31 @@ const TabItem = memo(
             : 'text-muted-foreground hover:text-foreground',
         )}
       >
-        <span
-          className={cn(
-            'h-2 w-2 shrink-0 rounded-full',
-            isDraft ? 'shadow-[inset_0_0_0_1.5px_var(--warning)]' : 'bg-[var(--blue)]',
+        <span className="inline-flex h-3 w-3 shrink-0 items-center justify-center">
+          {tab.isLoading ? (
+            <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />
+          ) : (
+            <span
+              className={cn(
+                'h-2 w-2 rounded-full',
+                isDraft ? 'shadow-[inset_0_0_0_1.5px_var(--warning)]' : 'bg-[var(--blue)]',
+              )}
+            />
           )}
-        />
+        </span>
 
         <span className="min-w-0 flex-1 truncate font-mono select-none">
           {title}
-          {isDirty ? ' *' : ''}
+          {isDirty ? <span className="sr-only"> *</span> : null}
         </span>
 
-        {tab.isLoading && (
-          <Loader2 className="h-3 w-3 shrink-0 animate-spin text-muted-foreground" />
-        )}
+        <span
+          aria-hidden="true"
+          className={cn(
+            'h-1.5 w-1.5 shrink-0 rounded-full bg-primary transition-opacity duration-150',
+            isDirty ? 'opacity-100' : 'opacity-0',
+          )}
+        />
 
         <button
           type="button"
@@ -148,7 +158,7 @@ export const TabBar = memo(
                 <button
                   type="button"
                   className={cn(
-                    'flex h-[34px] shrink-0 cursor-pointer items-center gap-1 rounded-md px-3 text-sm transition-colors',
+                    'relative flex h-[34px] shrink-0 cursor-pointer items-center gap-1 rounded-md px-3 text-sm transition-colors',
                     hiddenTabs.some((t) => t.id === activeTabId)
                       ? 'bg-card text-foreground shadow-[inset_0_0_0_1px_var(--line-faint)]'
                       : 'text-muted-foreground hover:text-foreground',
@@ -157,7 +167,7 @@ export const TabBar = memo(
                   <span className="select-none">{t('tabBar.more')}</span>
                   <ChevronDown className="h-3 w-3" />
                   {hiddenTabs.some((t) => t.id === activeTabId && dirtyTabIds.has(t.id)) && (
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-destructive" />
+                    <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-destructive" />
                   )}
                 </button>
               </DropdownMenuTrigger>

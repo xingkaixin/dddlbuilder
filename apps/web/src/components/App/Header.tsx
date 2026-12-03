@@ -3,9 +3,7 @@ import packageInfo from '../../../package.json';
 import {
   BookOpen,
   CircleHelp,
-  IconSwap,
   LayoutGrid,
-  Loader2,
   LogIn,
   MessageCircle,
   Search,
@@ -13,6 +11,7 @@ import {
   Table,
   Waypoints,
 } from '@/components/icons';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useLocale } from '@/i18n/LocaleContext';
 import { getDocsUrl } from '@/utils/docsLink';
@@ -156,10 +155,18 @@ export const Header = memo<HeaderProps>(({ onPlayFireworks }) => {
         )}
         <div className="flex min-w-0 flex-1 items-center justify-end gap-1 @min-[720px]/header:gap-3">
           {authSession.workspaceScope ? <WorkspaceYDocStatus /> : null}
-          {authCredits.creditBalance !== null ? (
-            <span className="hidden whitespace-nowrap text-[13px] text-muted-foreground @min-[1180px]/header:inline">
-              {t('header.credits')}{' '}
-              <span className="font-mono">{authCredits.creditBalance.toLocaleString()}</span>
+          {authSession.status === 'signed_in' ? (
+            <span className="hidden min-w-[6.5rem] items-center justify-end gap-1 whitespace-nowrap text-[13px] text-muted-foreground @min-[1180px]/header:inline-flex">
+              {authCredits.creditBalance !== null ? (
+                <>
+                  <span>{t('header.credits')}</span>
+                  <span className="font-mono tabular-nums">
+                    {authCredits.creditBalance.toLocaleString()}
+                  </span>
+                </>
+              ) : (
+                <Skeleton className="h-3.5 w-16" aria-hidden="true" />
+              )}
             </span>
           ) : null}
           <DropdownMenu>
@@ -209,7 +216,13 @@ export const Header = memo<HeaderProps>(({ onPlayFireworks }) => {
           >
             <Settings className="h-5 w-5" aria-hidden />
           </a>
-          {authSession.status === 'signed_in' ? (
+          {authSession.status === 'loading' ? (
+            <Skeleton
+              className="h-8 w-8 shrink-0 rounded-full"
+              aria-busy="true"
+              aria-label={t('header.auth.signIn')}
+            />
+          ) : authSession.status === 'signed_in' ? (
             <a
               href="/settings"
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-[0_0_0_3px_hsl(var(--primary)/0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -219,19 +232,8 @@ export const Header = memo<HeaderProps>(({ onPlayFireworks }) => {
               {userInitials}
             </a>
           ) : (
-            <button
-              type="button"
-              className={actionBtnClass}
-              onClick={authSession.openAuthDialog}
-              disabled={authSession.status === 'loading'}
-            >
-              <IconSwap state={authSession.status === 'loading'}>
-                {authSession.status === 'loading' ? (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                ) : (
-                  <LogIn className="h-4 w-4" aria-hidden />
-                )}
-              </IconSwap>
+            <button type="button" className={actionBtnClass} onClick={authSession.openAuthDialog}>
+              <LogIn className="h-4 w-4" aria-hidden />
               <span className="sr-only sm:not-sr-only">{t('header.auth.signIn')}</span>
             </button>
           )}

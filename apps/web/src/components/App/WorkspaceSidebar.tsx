@@ -273,7 +273,7 @@ export const WorkspaceSidebar = memo<WorkspaceSidebarProps>(
             </Button>
           </div>
 
-          <div className="relative min-h-0 flex-1 overflow-y-auto p-3">
+          <div className="lm-scroll-gutter relative min-h-0 flex-1 overflow-y-auto p-3">
             <div className="mb-3 flex gap-2">
               <div className="relative min-w-0 flex-1">
                 <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -470,22 +470,26 @@ export const WorkspaceSidebar = memo<WorkspaceSidebarProps>(
                 )}
 
                 {items.length === 0 && <FirstStepsChecklist />}
-                <button
-                  type="button"
-                  className="flex w-full items-center justify-between rounded-md px-2 py-2 text-[13px] leading-5 text-muted-foreground hover:bg-accent"
-                  onClick={() => dispatchTrashView('toggled')}
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <Trash2 className="h-4 w-4" />
-                    {t('savedTables.trash')}
-                  </span>
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-xs">
-                    {totalTrashedCount}
-                  </span>
-                </button>
               </div>
             )}
           </div>
+          {!loading && !error && (
+            <div className="shrink-0 border-t border-border/60 p-2">
+              <button
+                type="button"
+                className="flex w-full items-center justify-between rounded-md px-2 py-2 text-[13px] leading-5 text-muted-foreground hover:bg-accent"
+                onClick={() => dispatchTrashView('toggled')}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Trash2 className="h-4 w-4" />
+                  {t('savedTables.trash')}
+                </span>
+                <span className="min-w-[1.5rem] rounded-full bg-muted px-2 py-0.5 text-center text-xs tabular-nums">
+                  {totalTrashedCount}
+                </span>
+              </button>
+            </div>
+          )}
         </aside>
       </>
     );

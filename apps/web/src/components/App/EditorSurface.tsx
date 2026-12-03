@@ -50,12 +50,12 @@ function EditorStatus() {
   const dbType = useEditorStore((state) => state.dbType);
 
   return (
-    <>
-      <span>{t('editorLayout.fieldCount', { count: fieldCount })}</span>
-      <span className="ml-auto font-mono">
+    <div className="ml-auto flex items-center gap-4">
+      <span className="tabular-nums">{t('editorLayout.fieldCount', { count: fieldCount })}</span>
+      <span className="font-mono">
         {DATABASE_OPTIONS.find((option) => option.value === dbType)?.label}
       </span>
-    </>
+    </div>
   );
 }
 
@@ -101,7 +101,7 @@ export function EditorSurface({
           id={builderId}
           hidden={view === 'output'}
           className={cn(
-            'min-h-0 min-w-0 overflow-x-clip px-4 pb-2 sm:overflow-auto',
+            'lm-scroll-gutter min-h-0 min-w-0 overflow-x-clip px-4 pb-2 sm:overflow-auto',
             view === 'design' && 'flex-1',
             view === 'split' && 'sm:min-h-0',
             view === 'side' && 'sm:min-h-[26rem] sm:shrink-0 @min-[980px]/editor:min-h-0',
@@ -166,7 +166,7 @@ export function EditorSurface({
         <div
           hidden={view === 'design'}
           className={cn(
-            'min-h-0 min-w-0 flex-1 overflow-x-clip px-4 pb-2 sm:overflow-auto',
+            'lm-scroll-gutter min-h-0 min-w-0 flex-1 overflow-x-clip px-4 pb-2 sm:overflow-auto',
             view === 'split' && 'sm:min-h-0 sm:shrink',
             view === 'side' &&
               'sm:min-h-[20rem] sm:shrink-0 @min-[980px]/editor:min-h-0 @min-[980px]/editor:shrink',
@@ -183,7 +183,7 @@ export function EditorSurface({
               variant="ghost"
               size="sm"
               className={cn(
-                'h-7 px-0 text-[13px] hover:bg-transparent',
+                'h-7 px-0 text-[13px] tabular-nums hover:bg-transparent',
                 issues.length > 0 && 'text-[var(--warning)]',
               )}
             >

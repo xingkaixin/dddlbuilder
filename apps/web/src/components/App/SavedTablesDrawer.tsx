@@ -197,7 +197,7 @@ const SavedTablesDrawerBody = memo<
             <Workspace className="h-4 w-4 text-primary" />
             <span className="text-sm font-semibold">{t('savedTables.title')}</span>
             {(items.length > 0 || draftItems.length > 0) && (
-              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+              <span className="min-w-[1.5rem] rounded-full bg-primary/10 px-2 py-0.5 text-center text-xs font-medium tabular-nums text-primary">
                 {items.length + draftItems.length}
               </span>
             )}
@@ -238,7 +238,7 @@ const SavedTablesDrawerBody = memo<
           </div>
         </div>
 
-        {!isLoading && !error && showSearchWhenEmpty && (
+        {!error && showSearchWhenEmpty && (
           <div className="border-b border-primary/10 px-3 py-2">
             <div className="relative">
               <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -246,7 +246,7 @@ const SavedTablesDrawerBody = memo<
                 placeholder={t('savedTables.searchPlaceholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                disabled={!canSearch}
+                disabled={isLoading || !canSearch}
                 className="h-8 pl-8 text-xs disabled:cursor-not-allowed disabled:opacity-70"
                 data-testid="saved-tables-search"
               />
@@ -254,7 +254,7 @@ const SavedTablesDrawerBody = memo<
           </div>
         )}
 
-        <div className="flex-1 overflow-y-auto p-3">
+        <div className="lm-scroll-gutter flex-1 overflow-y-auto p-3">
           {isLoading && (
             <output
               aria-live="polite"

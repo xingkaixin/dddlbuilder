@@ -166,7 +166,9 @@ const FolderNode = memo<FolderNodeProps>(
             />
             <span className="flex-1 truncate font-normal">{folder.name}</span>
             {folder.tableCount !== undefined && folder.tableCount > 0 && (
-              <span className="text-xs text-muted-foreground">{folder.tableCount}</span>
+              <span className="tabular-nums text-xs text-muted-foreground">
+                {folder.tableCount}
+              </span>
             )}
           </button>
 
@@ -204,7 +206,14 @@ const FolderNode = memo<FolderNodeProps>(
           </DropdownMenu>
         </div>
 
-        {isExpanded && <fieldset className="m-0 min-w-0 border-0 p-0">{children}</fieldset>}
+        <div
+          className="lm-collapse"
+          data-open={isExpanded ? 'true' : 'false'}
+          aria-hidden={!isExpanded}
+          inert={!isExpanded}
+        >
+          <fieldset className="lm-collapse__inner m-0 min-w-0 border-0 p-0">{children}</fieldset>
+        </div>
       </div>
     );
   },
@@ -227,9 +236,14 @@ export const FolderTree = memo<FolderTreeProps>(
     const { t } = useTranslation();
 
     const renderFolder = useCallback(
-      function renderFolder(folder: FolderTreeNode, depth: number): React.ReactNode {
+      function renderFolder(
+        folder: FolderTreeNode,
+        depth: number,
+        hiddenByAncestor = false,
+      ): React.ReactNode {
         const isExpanded = expandedFolders.has(folder.id);
         const isSelected = selectedFolderId === folder.id;
+        const childrenHidden = hiddenByAncestor || !isExpanded;
 
         return (
           <FolderNode
@@ -239,14 +253,14 @@ export const FolderTree = memo<FolderTreeProps>(
             level={depth + 1}
             isExpanded={isExpanded}
             isSelected={isSelected}
-            dragDisabled={dragDisabled}
+            dragDisabled={dragDisabled || hiddenByAncestor}
             onToggle={() => onToggleFolder(folder.id)}
             onSelect={() => onSelectFolder(folder.id)}
             onCreateSubfolder={() => onCreateFolder(folder.id)}
             onRename={() => onRenameFolder(folder)}
             onDelete={() => onDeleteFolder(folder)}
           >
-            {folder.children.map((child) => renderFolder(child, depth + 1))}
+            {folder.children.map((child) => renderFolder(child, depth + 1, childrenHidden))}
             {renderTables(folder.id, depth)}
           </FolderNode>
         );

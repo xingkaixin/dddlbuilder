@@ -69,7 +69,7 @@ type IndexStats = Record<(typeof INDEX_STAT_BADGES)[number]['key'], number>;
 
 function TabBadge({ children }: { children: ReactNode }) {
   return (
-    <span className="ml-1 inline-flex items-center justify-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+    <span className="ml-1 inline-flex min-w-[1.5rem] items-center justify-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium tabular-nums text-primary">
       {children}
     </span>
   );
@@ -86,7 +86,7 @@ function IndexStatsBadge({ stats }: { stats: IndexStats }) {
         stats[key] > 0 ? (
           <span
             key={key}
-            className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs ${className}`}
+            className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs tabular-nums ${className}`}
           >
             <Icon className="h-3 w-3" />
             {stats[key]}

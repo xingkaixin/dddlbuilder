@@ -31,7 +31,7 @@ const RootDropZone = memo<{ disabled: boolean; testId: string }>(({ disabled, te
     <div
       ref={setNodeRef}
       className={cn(
-        'mb-3 rounded-md border border-dashed px-2.5 py-1.5 text-xs font-medium transition-colors',
+        'rounded-md border border-dashed px-2.5 py-1.5 text-xs font-medium transition-colors',
         disabled && 'border-border/70 bg-muted/20 text-muted-foreground/70',
         !disabled && isOver && 'border-primary bg-primary/10 text-primary',
         !disabled && !isOver && 'border-border/80 bg-muted/20 text-muted-foreground',
@@ -87,23 +87,25 @@ export function WorkspaceTreeView({
 
   return (
     <DndContext sensors={sensors} onDragEnd={handleDragEnd}>
-      <RootDropZone disabled={isSearching} testId={rootDropZoneTestId} />
-      {dragFeedback && (
-        <div
-          role={dragFeedback.type === 'error' ? 'alert' : 'status'}
-          className={cn(
-            'mb-3 rounded-md border px-2.5 py-2 text-xs',
-            dragFeedback.type === 'success' &&
-              'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-            dragFeedback.type === 'blocked' && 'lm-chip-warning',
-            dragFeedback.type === 'error' &&
-              'border-destructive/30 bg-destructive/10 text-destructive',
-          )}
-          data-testid={dragFeedbackTestId}
-        >
-          {dragFeedback.message}
-        </div>
-      )}
+      <div className="relative mb-3">
+        <RootDropZone disabled={isSearching} testId={rootDropZoneTestId} />
+        {dragFeedback && (
+          <div
+            role={dragFeedback.type === 'error' ? 'alert' : 'status'}
+            className={cn(
+              'pointer-events-none absolute inset-x-0 top-0 z-10 flex min-h-full items-center whitespace-normal [overflow-wrap:anywhere] rounded-md border bg-background/95 px-2.5 py-1.5 text-xs shadow-sm backdrop-blur-xs',
+              dragFeedback.type === 'success' &&
+                'border-emerald-500/30 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
+              dragFeedback.type === 'blocked' && 'lm-chip-warning',
+              dragFeedback.type === 'error' &&
+                'border-destructive/30 bg-destructive/15 text-destructive',
+            )}
+            data-testid={dragFeedbackTestId}
+          >
+            <span className="min-w-0">{dragFeedback.message}</span>
+          </div>
+        )}
+      </div>
       <div className={className}>
         {isSearching ? (
           renderTableList(filteredItems)
